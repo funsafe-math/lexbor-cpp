@@ -9,6 +9,8 @@ document::document(const string_view html) {
   parse(html);
 }
 
+document::document(lxb_html_document_t *doc) { get_ptr() = doc; }
+
 document::document(document &&other) {
   if (this == &other)
     return;

@@ -7,7 +7,7 @@
 #include "collection.h"
 #include "document.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
   const lexbor::string_view html = "<div class=\"best blue some\"><span></div>"
                                    "<div class=\"red pref_best grep\"></div>"
                                    "<div class=\"red best grep\"></div>"

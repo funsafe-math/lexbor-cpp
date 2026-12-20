@@ -1,6 +1,6 @@
 #include "document.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
   //  lxb_html_element_t *element;
   //  lxb_html_body_element_t *body;
   //  lxb_html_document_t *document;

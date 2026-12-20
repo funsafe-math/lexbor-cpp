@@ -19,14 +19,12 @@ public:
   collection(collection &&);
   ~collection();
 
-  class element_iterator
-      // Can be made into bidirectional iterator
-      : public std::iterator<std::random_access_iterator_tag, // category
-                             element,                         // value type
-                             long,                            // difference type
-                             const lxb_dom_element_t *,       // pointer type
-                             element                          // reference
-                             > {
+  class element_iterator {
+    using iterator_category = std::random_access_iterator_tag;
+    using value_type = element;
+    using difference_type = long;
+    using pointer = const lxb_dom_element_t *;
+    using reference = element;
 
     size_t idx;
     collection *col = nullptr;

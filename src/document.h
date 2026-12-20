@@ -16,6 +16,8 @@ public:
   document();
   document(const string_view html);
   document(document &&other);
+  // Adopt an existing lxb_html_document_t (e.g. produced by parser::parse).
+  explicit document(lxb_html_document_t *doc);
 
   ~document();
 

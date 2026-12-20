@@ -20,7 +20,7 @@ static void print_collection_elements(lexbor::collection &collection) {
   collection.clean();
 }
 
-int main(int argc, const char *argv[]) {
+int main() {
   //  lxb_status_t status;
   //  lxb_dom_element_t *body;
   //  lxb_html_document_t *document;

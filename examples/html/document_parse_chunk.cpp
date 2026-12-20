@@ -1,6 +1,6 @@
 #include "document.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
   //  lxb_status_t status;
   //  lxb_html_document_t *document;
 

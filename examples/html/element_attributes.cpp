@@ -2,7 +2,7 @@
 #include "collection.h"
 #include "document.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
 
   static const lexbor::string_view html = "<div id=my-best-id></div>";
 

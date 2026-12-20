@@ -1,0 +1,7 @@
+file(GLOB APP_SOURCES *.cpp)
+foreach(testsourcefile ${APP_SOURCES})
+  get_filename_component(testname ${testsourcefile} NAME_WE)
+  add_executable(${testname} ${testsourcefile})
+  target_link_libraries(${testname} lexbor_wrapper lexbor_static)
+  add_test(${testname} ${testname})
+endforeach(testsourcefile ${APP_SOURCES})

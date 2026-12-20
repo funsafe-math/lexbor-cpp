@@ -1,7 +1,7 @@
 #include "document.h"
 #include "tag.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
   //  /* Parse */
   lexbor::document document("");
 

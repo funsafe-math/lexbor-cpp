@@ -4,7 +4,7 @@
 #include <lexbor/core/types.h>
 #include <string_view>
 
-template <typename T, size_t N> size_t ARR_LEN(const T (&arr)[N]) noexcept {
+template <typename T, size_t N> size_t ARR_LEN(const T (&)[N]) noexcept {
   return N;
 }
 

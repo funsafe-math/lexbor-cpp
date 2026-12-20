@@ -7,7 +7,7 @@
 #include "collection.h"
 #include "document.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
   const lexbor::string_view html = "<div a=b><span></div><div x=z></div>";
   lexbor::document document(html);
 

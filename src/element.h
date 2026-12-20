@@ -71,14 +71,12 @@ public:
     return reinterpret_cast<lxb_html_element_t *>(get_ptr());
   }
 
-  class attr_iterator
-      // Can be made into bidirectional iterator
-      : public std::iterator<std::forward_iterator_tag, // category
-                             attribute,                 // value type
-                             long,                      // difference type
-                             const lxb_dom_attr *,      // pointer type
-                             attribute                  // reference
-                             > {
+  class attr_iterator {
+    using iterator_category = std::forward_iterator_tag;
+    using value_type = attribute;
+    using difference_type = long;
+    using pointer = const lxb_dom_attr *;
+    using reference = attribute;
 
     lxb_dom_attr_t *val = nullptr;
 

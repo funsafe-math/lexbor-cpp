@@ -1,0 +1,4 @@
+div { color: red; }
+p.big { font-size: 20pt !important; }
+#id1 , div .cls:nth-child(2n) { margin: 0; }
+@font-face { font-family: "X"; src: url(x.woff); }

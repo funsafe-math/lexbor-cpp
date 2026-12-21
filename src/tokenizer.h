@@ -29,9 +29,7 @@ public:
   explicit token(lxb_html_token_t *t) : m_token(t) {}
 
   lxb_tag_id_t tag_id() const { return m_token->tag_id; }
-  token_type type() const {
-    return static_cast<token_type>(m_token->type);
-  }
+  token_type type() const { return static_cast<token_type>(m_token->type); }
   bool is_close() const {
     return (m_token->type & LXB_HTML_TOKEN_TYPE_CLOSE) != 0;
   }

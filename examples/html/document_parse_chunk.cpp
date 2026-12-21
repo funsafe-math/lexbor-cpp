@@ -29,7 +29,8 @@ int main() {
   std::cout << "Incoming HTML chunks";
 
   for (auto chunk : html) {
-    if (chunk.empty()) break;
+    if (chunk.empty())
+      break;
     //    PRINT("%s", (const char *)html[i]);
     std::cout << chunk << '\n';
 

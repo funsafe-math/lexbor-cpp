@@ -28,23 +28,28 @@ int main() {
   std::cout << "Relative URL: " << url_str << '\n';
 
   std::cout << "Parsed URL: ";
-  if (url.serialize(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (url.serialize(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Scheme: ";
-  if (url.scheme(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (url.scheme(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Username: ";
-  if (url.username(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (url.username(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Password: ";
-  if (url.password(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (url.password(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Host (ASCII): ";
-  if (url.host(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (url.host(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Host (Unicode): ";
@@ -53,19 +58,23 @@ int main() {
   std::cout << '\n';
 
   std::cout << "Port: ";
-  if (url.port(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (url.port(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Path: ";
-  if (url.path(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (url.path(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Query: ";
-  if (url.query(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (url.query(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Fragment: ";
-  if (url.fragment(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (url.fragment(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   return EXIT_SUCCESS;

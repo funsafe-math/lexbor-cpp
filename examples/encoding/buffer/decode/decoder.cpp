@@ -87,7 +87,8 @@ int main(int argc, const char *argv[]) {
   } while (loop);
 
   // No point checking status.
-  if (decode.finish() != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (decode.finish() != LXB_STATUS_OK)
+    return EXIT_FAILURE;
 
   /*
    * We need to check the out buffer after calling the finish function.

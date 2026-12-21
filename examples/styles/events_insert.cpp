@@ -43,7 +43,9 @@ int main() {
   lexbor::stylesheet_attach(document, sst);
 
   std::cout << "\n\nStyleSheet:\n";
-  if (lexbor::css_rule_serialize(sst.root(), callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (lexbor::css_rule_serialize(sst.root(), callback, nullptr) !=
+      LXB_STATUS_OK)
+    return EXIT_FAILURE;
 
   // Find HTML nodes by CSS selectors.
   lexbor::collection collection(document, 16);
@@ -73,7 +75,8 @@ int main() {
   document.serialize_pretty_to_stdout();
 
   std::cout << "\n\nStyles of new element after insert to tree:\n";
-  if (lexbor::element_style_serialize(np, callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (lexbor::element_style_serialize(np, callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   lexbor::style_destroy(document);

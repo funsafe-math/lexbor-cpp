@@ -29,8 +29,9 @@ public:
 
   void opt_set(lxb_selectors_opt_t opt) { lxb_selectors_opt_set(m_sel, opt); }
 
-  [[nodiscard]] lxb_status_t find(lxb_dom_node_t *root, const css_selector_list &list,
-                    selectors_cb_f cb, void *ctx) {
+  [[nodiscard]] lxb_status_t find(lxb_dom_node_t *root,
+                                  const css_selector_list &list,
+                                  selectors_cb_f cb, void *ctx) {
     return lxb_selectors_find(m_sel, root, list.get(), cb, ctx);
   }
 };

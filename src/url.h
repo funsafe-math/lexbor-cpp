@@ -61,16 +61,18 @@ public:
   url(url &&other) noexcept : m_url(other.m_url) { other.m_url = nullptr; }
 
   [[nodiscard]] lxb_status_t serialize(lexbor_serialize_cb_f cb, void *ctx,
-                         bool unicode = false) const {
+                                       bool unicode = false) const {
     return lxb_url_serialize(m_url, cb, ctx, unicode);
   }
   [[nodiscard]] lxb_status_t scheme(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_scheme(m_url, cb, ctx);
   }
-  [[nodiscard]] lxb_status_t username(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t username(lexbor_serialize_cb_f cb,
+                                      void *ctx) const {
     return lxb_url_serialize_username(m_url, cb, ctx);
   }
-  [[nodiscard]] lxb_status_t password(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t password(lexbor_serialize_cb_f cb,
+                                      void *ctx) const {
     return lxb_url_serialize_password(m_url, cb, ctx);
   }
   [[nodiscard]] lxb_status_t port(lexbor_serialize_cb_f cb, void *ctx) const {
@@ -79,7 +81,8 @@ public:
   [[nodiscard]] lxb_status_t query(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_query(m_url, cb, ctx);
   }
-  [[nodiscard]] lxb_status_t fragment(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t fragment(lexbor_serialize_cb_f cb,
+                                      void *ctx) const {
     return lxb_url_serialize_fragment(m_url, cb, ctx);
   }
   [[nodiscard]] lxb_status_t host(lexbor_serialize_cb_f cb, void *ctx) const {

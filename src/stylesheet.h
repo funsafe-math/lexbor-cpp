@@ -50,7 +50,8 @@ inline void stylesheet_attach(document &doc, stylesheet &sst) {
 }
 
 [[nodiscard]] inline lxb_status_t css_rule_serialize(const lxb_css_rule_t *rule,
-                                       lexbor_serialize_cb_f cb, void *ctx) {
+                                                     lexbor_serialize_cb_f cb,
+                                                     void *ctx) {
   return lxb_css_rule_serialize(rule, cb, ctx);
 }
 

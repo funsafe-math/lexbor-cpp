@@ -53,8 +53,9 @@ public:
   normalizer(const normalizer &) = delete;
   normalizer &operator=(const normalizer &) = delete;
 
-  [[nodiscard]] lxb_status_t normalize(const string_view data, lexbor_serialize_cb_f cb,
-                         void *ctx, bool is_last = true) {
+  [[nodiscard]] lxb_status_t normalize(const string_view data,
+                                       lexbor_serialize_cb_f cb, void *ctx,
+                                       bool is_last = true) {
     return lxb_unicode_normalize(
         m_uc, reinterpret_cast<const lxb_char_t *>(data.data()), data.size(),
         cb, ctx, is_last);

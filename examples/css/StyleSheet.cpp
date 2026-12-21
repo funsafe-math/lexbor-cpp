@@ -28,7 +28,8 @@ int main(int argc, const char *argv[]) {
   lexbor::stylesheet sst;
   sst.parse(parser, lexbor::string_view(css));
 
-  if (lexbor::css_rule_serialize(sst.root(), callback, nullptr) != LXB_STATUS_OK) {
+  if (lexbor::css_rule_serialize(sst.root(), callback, nullptr) !=
+      LXB_STATUS_OK) {
     return EXIT_FAILURE;
   }
   std::cout << '\n';

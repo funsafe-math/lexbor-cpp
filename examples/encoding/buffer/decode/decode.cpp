@@ -20,7 +20,8 @@ int main() {
               (const char *)data);
 
   // Decode
-  if (decode.decode(&data, end) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (decode.decode(&data, end) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
 
   // Print result
   auto buf_length = decode.buf_used();

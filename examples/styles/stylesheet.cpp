@@ -59,10 +59,14 @@ int main() {
   std::cout << "Input CSS StyleSheet:\n" << css << "\n\n";
   std::cout << "Get CSS property width and height form div element:\n";
 
-  if (lexbor::css_rule_declaration_serialize(width, callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (lexbor::css_rule_declaration_serialize(width, callback, nullptr) !=
+      LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
-  if (lexbor::css_rule_declaration_serialize(height, callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (lexbor::css_rule_declaration_serialize(height, callback, nullptr) !=
+      LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   lexbor::style_destroy(doc);

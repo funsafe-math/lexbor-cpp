@@ -53,8 +53,7 @@ enum class encoding_id : unsigned char {
 };
 
 // C++ enum overload: same values, IDE-completable.
-inline const lxb_encoding_data_t *
-encoding_data(encoding_id e) {
+inline const lxb_encoding_data_t *encoding_data(encoding_id e) {
   return lxb_encoding_data(static_cast<lxb_encoding_t>(e));
 }
 
@@ -89,13 +88,16 @@ public:
   }
 
   // Advances *data. Returns LXB_STATUS_SMALL_BUFFER when cps buffer filled.
-  [[nodiscard]] lxb_status_t decode(const lxb_char_t **data, const lxb_char_t *end) {
+  [[nodiscard]] lxb_status_t decode(const lxb_char_t **data,
+                                    const lxb_char_t *end) {
     return m_enc->decode(&m_dec, data, end);
   }
 
   size_t buf_used() { return lxb_encoding_decode_buf_used(&m_dec); }
   void buf_used_set(size_t n) { lxb_encoding_decode_buf_used_set(&m_dec, n); }
-  [[nodiscard]] lxb_status_t finish() { return lxb_encoding_decode_finish(&m_dec); }
+  [[nodiscard]] lxb_status_t finish() {
+    return lxb_encoding_decode_finish(&m_dec);
+  }
 
   // Single-code-point mode: no output buffer.
   void init_single(const lxb_encoding_data_t *encoding) {
@@ -125,13 +127,15 @@ public:
 
   // Advances *cps_ref.
   [[nodiscard]] lxb_status_t encode(const lxb_codepoint_t **cps_ref,
-                      const lxb_codepoint_t *end) {
+                                    const lxb_codepoint_t *end) {
     return m_enc->encode(&m_e, cps_ref, end);
   }
 
   size_t buf_used() { return lxb_encoding_encode_buf_used(&m_e); }
   void buf_used_set(size_t n) { lxb_encoding_encode_buf_used_set(&m_e, n); }
-  [[nodiscard]] lxb_status_t finish() { return lxb_encoding_encode_finish(&m_e); }
+  [[nodiscard]] lxb_status_t finish() {
+    return lxb_encoding_encode_finish(&m_e);
+  }
 
   void replace_set(const lxb_char_t *buf, size_t len) {
     auto status = lxb_encoding_encode_replace_set(&m_e, buf, len);

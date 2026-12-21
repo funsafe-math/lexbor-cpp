@@ -26,7 +26,8 @@ int main() {
 
   // Selector list serialization.
   std::cout << "Result: ";
-  if (list.serialize(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (list.serialize(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   if (lxb_css_log_length(parser.log()) != 0) {
@@ -37,7 +38,6 @@ int main() {
                                 sizeof(indent) - 1);
     std::cout << '\n';
   }
-
 
   return EXIT_SUCCESS;
 }

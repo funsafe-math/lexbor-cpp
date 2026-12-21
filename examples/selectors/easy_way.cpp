@@ -49,7 +49,8 @@ int main() {
 
   // Selector list serialization.
   std::cout << "Selectors: ";
-  if (list.serialize_chain(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
+  if (list.serialize_chain(callback, nullptr) != LXB_STATUS_OK)
+    return EXIT_FAILURE;
   std::cout << '\n';
 
   // Find HTML nodes by CSS selectors.

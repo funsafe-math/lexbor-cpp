@@ -41,8 +41,8 @@ using style_walk_cb_f = lxb_status_t (*)(lxb_dom_element_t *,
                                          void *, lxb_css_selector_specificity_t,
                                          bool);
 
-[[nodiscard]] inline lxb_status_t element_style_walk(element &el, style_walk_cb_f cb,
-                                       void *ctx, bool main_only) {
+[[nodiscard]] inline lxb_status_t
+element_style_walk(element &el, style_walk_cb_f cb, void *ctx, bool main_only) {
   return lxb_dom_element_style_walk(reinterpret_cast<lxb_dom_element_t *>(
                                         static_cast<lxb_html_element_t *>(el)),
                                     cb, ctx, main_only);

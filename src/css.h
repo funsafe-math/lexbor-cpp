@@ -125,17 +125,19 @@ public:
   lxb_css_selector_list_t *get() const { return m_list; }
   operator lxb_css_selector_list_t *() const { return m_list; }
 
-  [[nodiscard]] lxb_status_t serialize(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t serialize(lexbor_serialize_cb_f cb,
+                                       void *ctx) const {
     return lxb_css_selector_serialize_list(m_list, cb, ctx);
   }
-  [[nodiscard]] lxb_status_t serialize_chain(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t serialize_chain(lexbor_serialize_cb_f cb,
+                                             void *ctx) const {
     return lxb_css_selector_serialize_list_chain(m_list, cb, ctx);
   }
-
 };
 
 // Parse selectors; returns null list on failure (check parser.status()).
-css_selector_list css_selectors_parse(css_parser &parser, const string_view data);
+css_selector_list css_selectors_parse(css_parser &parser,
+                                      const string_view data);
 
 inline void css_parser::selectors_set(css_selectors &sel) {
   lxb_css_parser_selectors_set(m_parser, sel.get());

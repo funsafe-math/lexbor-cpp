@@ -36,7 +36,7 @@ int main() {
   EXPECT_THROWS(lexbor::body_element(nullptr));
   lexbor::document doc;
   EXPECT_THROWS(doc.create_element(""));
-  EXPECT_THROWS(doc.body_element().set_attribute("", "v"));
+  EXPECT_THROWS(doc.body().set_attribute("", "v"));
 #else
   std::cout << "LEXBOR_HARDENED off: checks compiled away\n";
 #endif

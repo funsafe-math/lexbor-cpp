@@ -57,7 +57,7 @@ ctest --test-dir build       # 58 tests: examples + hardened + path coverage
 Optional: `-DLEXBOR_HARDENED=ON` (default in Debug) enables runtime argument checks;
 `-DLEXBOR_FUZZ=ON` builds libFuzzer harnesses in `tools/fuzz/`.
 
-## Using from another CMake project
+## Using in your project
 
 FetchContent the repo and link `lexbor_wrapper`; see `examples/consumer/` for a
 complete minimal project:

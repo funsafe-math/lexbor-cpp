@@ -32,9 +32,7 @@ attribute attribute::interface_create(lexbor::document &document) {
   return lxb_dom_attr_interface_create(document);
 }
 
-attribute attribute::interface_destroy() {
-  return lxb_dom_attr_interface_destroy(*this);
-}
+void attribute::interface_destroy() { lxb_dom_attr_interface_destroy(*this); }
 
 void attribute::set_existing_value(const string_view value) {
   auto status =

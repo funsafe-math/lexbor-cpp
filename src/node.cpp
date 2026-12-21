@@ -31,13 +31,11 @@ node node::interface_create(document &doc) {
   return lxb_dom_node_interface_create(&doc.get_ptr()->dom_document);
 }
 
-node node::interface_destroy() {
-  return lxb_dom_node_interface_destroy(get_ptr());
-}
+void node::interface_destroy() { lxb_dom_node_interface_destroy(get_ptr()); }
 
-node node::destroy() { return lxb_dom_node_destroy(get_ptr()); }
+void node::destroy() { lxb_dom_node_destroy(get_ptr()); }
 
-node node::destroy_deep() { return lxb_dom_node_destroy_deep(get_ptr()); }
+void node::destroy_deep() { lxb_dom_node_destroy_deep(get_ptr()); }
 
 const string_view node::name() const {
   size_t len;

@@ -20,7 +20,7 @@ public:
   void set_value(const string_view value);
 
   static attribute interface_create(document &document);
-  attribute interface_destroy();
+  void interface_destroy();
   void set_existing_value(const string_view value);
   bool operator==(attribute second);
 

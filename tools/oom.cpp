@@ -30,14 +30,16 @@ static void op_document() {
 }
 static void op_css() {
   lexbor::css_parser parser;
-  auto list = lexbor::css_selectors_parse(
-      parser, "div > .x, #y:not(:nth-child(2))");
+  auto list =
+      lexbor::css_selectors_parse(parser, "div > .x, #y:not(:nth-child(2))");
   (void)list.ok();
 }
 static void op_url() {
   lexbor::url_parser up;
   auto u = lexbor::url::parse(up, nullptr, "https://ex.org/a?b=c#d");
-  auto cb = [](const lxb_char_t *, size_t, void *) -> unsigned int { return LXB_STATUS_OK; };
+  auto cb = [](const lxb_char_t *, size_t, void *) -> unsigned int {
+    return LXB_STATUS_OK;
+  };
   (void)u.host(cb, nullptr);
 }
 static void op_tokenizer() {
@@ -53,14 +55,14 @@ int main(int argc, char **argv) {
   size_t n = argc > 2 ? std::strtoul(argv[2], nullptr, 10) : 1;
   g_fail_at = n;
   try {
-  if (std::strcmp(want, "document") == 0)
-    op_document();
-  else if (std::strcmp(want, "css") == 0)
-    op_css();
-  else if (std::strcmp(want, "url") == 0)
-    op_url();
-  else if (std::strcmp(want, "tokenizer") == 0)
-    op_tokenizer();
+    if (std::strcmp(want, "document") == 0)
+      op_document();
+    else if (std::strcmp(want, "css") == 0)
+      op_css();
+    else if (std::strcmp(want, "url") == 0)
+      op_url();
+    else if (std::strcmp(want, "tokenizer") == 0)
+      op_tokenizer();
   } catch (const std::exception &e) {
     std::fprintf(stderr, "caught: %s\n", e.what());
     return 3;

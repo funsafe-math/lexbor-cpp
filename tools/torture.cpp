@@ -9,8 +9,8 @@
 
 #include "attribute.h"
 #include "body_element.h"
-#include "collection.h"
 #include "codec.h"
+#include "collection.h"
 #include "css.h"
 #include "document.h"
 #include "element.h"
@@ -30,12 +30,12 @@
 #include "utils.h"
 
 #include <cstdint>
-#include <typeinfo>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <optional>
 #include <string>
+#include <typeinfo>
 #include <vector>
 
 namespace {
@@ -43,7 +43,8 @@ namespace {
 // ---------------------------------------------------------------- utilities
 
 // Build a lexbor::string_view from a (const char*, len) pair. The wrapper's
-// string_view has no two-arg (const char*, size) ctor, so go via std::string_view.
+// string_view has no two-arg (const char*, size) ctor, so go via
+// std::string_view.
 inline lexbor::string_view sv(const char *p, size_t n) {
   return lexbor::string_view(std::string_view(p, n));
 }
@@ -66,14 +67,14 @@ struct sink {
   std::string out;
   static lxb_status_t cb(const lxb_char_t *data, size_t len, void *ctx) {
     static_cast<sink *>(ctx)->out.append(reinterpret_cast<const char *>(data),
-                                        len);
+                                         len);
     return LXB_STATUS_OK;
   }
   // punycode_encode callback (extra unchanged flag).
   static lxb_status_t enc_cb(const lxb_char_t *data, size_t len, void *ctx,
                              bool) {
     static_cast<sink *>(ctx)->out.append(reinterpret_cast<const char *>(data),
-                                        len);
+                                         len);
     return LXB_STATUS_OK;
   }
 };
@@ -96,8 +97,7 @@ struct counter {
   } while (0)
 
 // Expect `f()` to throw lexbor::exception with the given status code.
-template <typename F>
-void expect_exception(F &&f, lxb_status_t code) {
+template <typename F> void expect_exception(F &&f, lxb_status_t code) {
   bool threw = false;
   try {
     f();
@@ -350,12 +350,11 @@ void test_css(rng &r) {
   parser.memory_set(mem);
   parser.selectors_set(cache);
 
-  const char *sel_texts[] = {"div",      ".cls",     "#id",
-                             "a > b",    "x[y='z']", ":not(p)",
-                             "div, span", nullptr};
+  const char *sel_texts[] = {"div",      ".cls",    "#id",       "a > b",
+                             "x[y='z']", ":not(p)", "div, span", nullptr};
   for (int i = 0; sel_texts[i] != nullptr; ++i) {
-    auto list = lexbor::css_selectors_parse(
-        parser, lexbor::string_view(sel_texts[i]));
+    auto list =
+        lexbor::css_selectors_parse(parser, lexbor::string_view(sel_texts[i]));
     MUST(list.ok());
     sink s;
     MUST(list.serialize(sink::cb, &s) == LXB_STATUS_OK);
@@ -486,10 +485,10 @@ void test_tokenizer(rng &r) {
 
 void test_codec(rng &r) {
   const lexbor::encoding_id ids[] = {
-      lexbor::encoding_id::utf_8,   lexbor::encoding_id::utf_16le,
+      lexbor::encoding_id::utf_8,    lexbor::encoding_id::utf_16le,
       lexbor::encoding_id::utf_16be, lexbor::encoding_id::shift_jis,
-      lexbor::encoding_id::gbk,     lexbor::encoding_id::windows_1252,
-      lexbor::encoding_id::koi8_r,  lexbor::encoding_id::iso_8859_2};
+      lexbor::encoding_id::gbk,      lexbor::encoding_id::windows_1252,
+      lexbor::encoding_id::koi8_r,   lexbor::encoding_id::iso_8859_2};
 
   for (auto id : ids) {
     const auto *enc = lexbor::encoding_data(id);
@@ -563,8 +562,7 @@ void test_codec(rng &r) {
 
 void test_punycode(rng &r) {
   sink s;
-  auto st =
-      lexbor::punycode_encode(sv("m\xc3\xbcnchen", 7), sink::enc_cb, &s);
+  auto st = lexbor::punycode_encode(sv("m\xc3\xbcnchen", 7), sink::enc_cb, &s);
   MUST(st == LXB_STATUS_OK);
   MUST(!s.out.empty());
 
@@ -577,27 +575,26 @@ void test_punycode(rng &r) {
   (void)lexbor::punycode_encode(sv("", 0), sink::enc_cb, &s3);
   std::string longstr(300, 'a');
   sink s4;
-  (void)lexbor::punycode_encode(sv(longstr.data(), longstr.size()), sink::enc_cb,
-                                &s4);
+  (void)lexbor::punycode_encode(sv(longstr.data(), longstr.size()),
+                                sink::enc_cb, &s4);
 }
 
 void test_url(rng &r) {
   lexbor::url_parser parser;
 
-  const char *urls[] = {
-      "https://user:pass@example.com:8443/a/b?x=1&y=2#frag",
-      "http://rel/path",
-      "/abs/path",
-      "//host/path",
-      "ftp://f/u",
-      "mailto:a@b.c",
-      nullptr};
+  const char *urls[] = {"https://user:pass@example.com:8443/a/b?x=1&y=2#frag",
+                        "http://rel/path",
+                        "/abs/path",
+                        "//host/path",
+                        "ftp://f/u",
+                        "mailto:a@b.c",
+                        nullptr};
 
   std::optional<lexbor::url> base;
 
   for (int i = 0; urls[i] != nullptr; ++i) {
-    auto u = lexbor::url::parse(
-        parser, base ? base->get() : nullptr, lexbor::string_view(urls[i]));
+    auto u = lexbor::url::parse(parser, base ? base->get() : nullptr,
+                                lexbor::string_view(urls[i]));
     sink s;
     MUST(u.serialize(sink::cb, &s, false) == LXB_STATUS_OK);
     (void)u.scheme(sink::cb, &s);
@@ -635,11 +632,14 @@ void test_unicode(rng &r) {
   MUST(!s.out.empty());
 
   // Normalizer, all forms.
-  for (auto form : {LXB_UNICODE_NFC, LXB_UNICODE_NFD, LXB_UNICODE_NFKC,
-                    LXB_UNICODE_NFKD}) {
+  for (auto form :
+       {LXB_UNICODE_NFC, LXB_UNICODE_NFD, LXB_UNICODE_NFKC, LXB_UNICODE_NFKD}) {
     lexbor::normalizer n(form);
     sink s2;
-    auto st2 = n.normalize(sv("a\xcc\xab" "b", 4), sink::cb, &s2);
+    auto st2 = n.normalize(sv("a\xcc\xab"
+                              "b",
+                              4),
+                           sink::cb, &s2);
     MUST(st2 == LXB_STATUS_OK);
     n.set_form(form);
   }
@@ -727,14 +727,14 @@ void test_destructor_order(rng &r) {
   // URL: parser destroyed while a url view is still in scope.
   {
     auto up = new lexbor::url_parser();
-    auto u =
-        lexbor::url::parse(*up, nullptr, lexbor::string_view("http://a/"));
+    auto u = lexbor::url::parse(*up, nullptr, lexbor::string_view("http://a/"));
     (void)u.get();
     delete up; // url storage owned by parser; url object is a view.
   }
 
   // Document with attached stylesheet, stylesheet destroyed first.
-  // (An unparsed/empty stylesheet SEGVs on attach -- see report -- so parse one.)
+  // (An unparsed/empty stylesheet SEGVs on attach -- see report -- so parse
+  // one.)
   {
     lexbor::css_parser cssp;
     auto sst = new lexbor::stylesheet();

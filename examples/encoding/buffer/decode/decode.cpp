@@ -14,7 +14,7 @@ int main() {
   // Initialization
   auto *encoding = lexbor::encoding_data(lexbor::encoding::utf_8);
 
-  decode.init(encoding, cp.data(), cp.size() / sizeof(lxb_codepoint_t));
+  decode.init(encoding, cp.data(), cp.size());
 
   std::printf("Decode UTF-8 string \"%s\" to code points:\n",
               (const char *)data);

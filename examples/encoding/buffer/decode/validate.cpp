@@ -15,7 +15,7 @@ int main() {
   // Initialization
   auto *encoding = lexbor::encoding_data(lexbor::encoding::utf_8);
 
-  decode.init(encoding, cp.data(), cp.size() / sizeof(lxb_codepoint_t));
+  decode.init(encoding, cp.data(), cp.size());
 
   decode.replace_set(&rep, 1);
 

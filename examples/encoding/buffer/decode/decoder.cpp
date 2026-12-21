@@ -46,7 +46,7 @@ int main(int argc, const char *argv[]) {
   }
 
   // Initialization
-  decode.init(encoding, cp.data(), cp.size() / sizeof(lxb_codepoint_t));
+  decode.init(encoding, cp.data(), cp.size());
 
   decode.replace_set(&rep, 1);
 

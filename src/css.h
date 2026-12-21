@@ -83,7 +83,8 @@ class selector_list {
 public:
   selector_list() = default;
   explicit selector_list(lxb_css_selector_list_t *list) : m_list(list) {}
-  ~selector_list() { lxb_css_selector_list_destroy_memory(m_list); }
+  // Memory is owned by the parser (or css_selectors cache); call
+  // destroy_memory() only for lists parsed without a bound cache.
   selector_list(selector_list &&other) noexcept : m_list(other.m_list) {
     other.m_list = nullptr;
   }
@@ -108,6 +109,7 @@ public:
     return lxb_css_selector_serialize_list_chain(m_list, cb, ctx);
   }
 
+  void destroy_memory() const { lxb_css_selector_list_destroy_memory(m_list); }
 };
 
 // Parse selectors; returns null list on failure (check parser.status()).

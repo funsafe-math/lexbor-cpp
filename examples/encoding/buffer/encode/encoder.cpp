@@ -2,6 +2,7 @@
 #include <array>
 #include <cstdio>
 #include <cstring>
+#include <cstdlib>
 
 static void usage() {
   std::printf("Usage: encoder <encoding name>\n\n");

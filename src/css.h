@@ -98,6 +98,13 @@ public:
   selector_list(const selector_list &) = delete;
   selector_list &operator=(const selector_list &) = delete;
 
+  // Null list is the failure state: check ok() or call assert_ok().
+  bool ok() const { return m_list != nullptr; }
+  void assert_ok() const {
+    if (m_list == nullptr)
+      throw exception(LXB_STATUS_ERROR);
+  }
+
   lxb_css_selector_list_t *get() const { return m_list; }
   operator lxb_css_selector_list_t *() const { return m_list; }
 

@@ -51,6 +51,9 @@ int main() {
 
   // Parse and get the list.
   auto list = lexbor::css_selectors_parse(parser, slctrs);
+  if (!list.ok()) {
+    return EXIT_FAILURE;
+  }
 
   // HTML serialization.
   std::cout << "HTML:\n";

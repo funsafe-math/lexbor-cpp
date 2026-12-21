@@ -40,9 +40,8 @@ int main() {
   do {
     std::cout << i + 1 << ") " << slctrs[i] << " -- ";
 
-    try {
-      lists[i] = lexbor::css_selectors_parse(parser, slctrs[i]);
-    } catch (const lexbor::exception &) {
+    lists[i] = lexbor::css_selectors_parse(parser, slctrs[i]);
+    if (!lists[i].ok()) {
       std::cout << "failed\n";
 
       static const lxb_char_t indent[] = "    ";

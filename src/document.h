@@ -16,6 +16,7 @@ public:
   document();
   document(const string_view html);
   document(document &&other);
+  document &operator=(document &&) = delete;
   // Adopt an existing lxb_html_document_t (e.g. produced by parser::parse).
   explicit document(lxb_html_document_t *doc);
 
@@ -40,8 +41,6 @@ public:
                          void *reserved_for_opt = nullptr);
 
   text_node create_text_node(const string_view data);
-
-  element lxb_dom_document_destroy_element(element elem);
 
   friend class collection;
   friend class node;

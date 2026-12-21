@@ -13,7 +13,7 @@ public:
   node(lxb_dom_node_t *n);
   void serialize() const;
 
-  static node interface_create(document doc);
+  static node interface_create(document &doc);
   node interface_destroy();
   node destroy();
   node destroy_deep();

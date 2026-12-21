@@ -7,8 +7,10 @@ namespace lexbor {
 lxb_html_token_t *token_thunk(lxb_html_tokenizer_t *, lxb_html_token_t *token,
                               void *ctx) {
   auto *self = static_cast<tokenizer *>(ctx);
-  lexbor::token view(token);
-  self->m_cb(view);
+  if (self->m_cb) {
+    lexbor::token view(token);
+    self->m_cb(view);
+  }
   return token;
 }
 

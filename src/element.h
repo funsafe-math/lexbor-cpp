@@ -72,11 +72,11 @@ public:
   }
 
   class attr_iterator {
-    using iterator_category = std::forward_iterator_tag;
+    using iterator_category = std::bidirectional_iterator_tag;
     using value_type = attribute;
     using difference_type = long;
     using pointer = const lxb_dom_attr *;
-    using reference = attribute;
+    using reference = const attribute &;
 
     lxb_dom_attr_t *val = nullptr;
 

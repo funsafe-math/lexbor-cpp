@@ -18,10 +18,6 @@ set(LEXBOR_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(LEXBOR_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(lexbor)
 
-include_directories(
-    src
-)
-
 add_library(lexbor_wrapper 
     src/document.cpp
     src/node.cpp
@@ -39,9 +35,9 @@ add_library(lexbor_wrapper
     src/tokenizer.cpp
     src/css.cpp
 )
-target_link_libraries(lexbor_wrapper lexbor_static)
+target_include_directories(lexbor_wrapper PUBLIC src)
+target_link_libraries(lexbor_wrapper PUBLIC lexbor_static)
 
 
 include(CTest)
-enable_testing()
 add_subdirectory(examples)

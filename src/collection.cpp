@@ -54,7 +54,7 @@ collection::element_iterator collection::element_iterator::operator++(int) {
 }
 
 bool collection::element_iterator::operator==(element_iterator other) const {
-  return idx == other.idx;
+  return col == other.col && idx == other.idx;
 }
 
 bool collection::element_iterator::operator!=(element_iterator other) const {

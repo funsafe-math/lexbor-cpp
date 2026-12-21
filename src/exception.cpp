@@ -26,6 +26,8 @@ const char *lexbor_enum_names[] = {
     ADD_ROW(LXB_STATUS_STOPPED),
     ADD_ROW(LXB_STATUS_NEXT),
     ADD_ROW(LXB_STATUS_STOP),
+    ADD_ROW(LXB_STATUS_WARNING),
+    ADD_ROW(LXB_STATUS_SKIPPED),
 };
 }
 #undef ADD_ROW
@@ -34,7 +36,7 @@ lexbor::exception::exception(const lxb_status_t _code) {
   if (_code == LXB_STATUS_OK)
     throw std::runtime_error(
         "Cannot create an exception if no error happened!");
-  if (_code > ARR_LEN(lexbor_enum_names))
+  if (_code >= ARR_LEN(lexbor_enum_names))
     throw std::runtime_error("Unknown error code, if you think this is a bug, "
                              "please contact maintainer");
   this->code = static_cast<decltype(this->code)>(_code);

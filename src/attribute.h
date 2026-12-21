@@ -17,7 +17,7 @@ public:
   void set_name(const string_view localname, bool to_lowercase);
   void set_value(const string_view value);
 
-  static attribute interface_create(document document);
+  static attribute interface_create(document &document);
   attribute interface_destroy();
   void set_existing_value(const string_view value);
   bool operator==(attribute second);

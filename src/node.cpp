@@ -25,7 +25,7 @@ void node::serialize() const {
   }
 }
 
-node node::interface_create(document doc) {
+node node::interface_create(document &doc) {
   return lxb_dom_node_interface_create(&doc.get_ptr()->dom_document);
 }
 

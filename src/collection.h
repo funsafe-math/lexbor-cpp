@@ -20,11 +20,11 @@ public:
   ~collection();
 
   class element_iterator {
-    using iterator_category = std::random_access_iterator_tag;
+    using iterator_category = std::bidirectional_iterator_tag;
     using value_type = element;
     using difference_type = long;
     using pointer = const lxb_dom_element_t *;
-    using reference = element;
+    using reference = const element &;
 
     size_t idx;
     collection *col = nullptr;

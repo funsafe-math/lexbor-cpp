@@ -28,7 +28,7 @@ void attribute::set_value(const string_view value) {
   }
 }
 
-attribute attribute::interface_create(lexbor::document document) {
+attribute attribute::interface_create(lexbor::document &document) {
   return lxb_dom_attr_interface_create(document);
 }
 

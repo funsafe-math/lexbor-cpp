@@ -1,3 +1,4 @@
+#include "exception.h"
 #include "document.h"
 
 namespace lexbor {
@@ -21,7 +22,10 @@ document::document(document &&other) {
 document::~document() { lxb_html_document_destroy(this->get_ptr()); }
 
 void document::parse(const string_view html) {
-  lxb_html_document_parse(get_ptr(), html.data(), html.size());
+  auto status = lxb_html_document_parse(get_ptr(), html.data(), html.size());
+  if (status != LXB_STATUS_OK) {
+    throw exception(status);
+  }
 }
 
 void document::parse_chunk_begin() {

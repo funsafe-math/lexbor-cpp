@@ -32,8 +32,8 @@ int main() {
   // Print result
   cps_ref = cps;
 
-  for (; cps_ref < cps_end; cps_ref++) {
-    std::printf("0x%04X", *cps_ref);
+  for (auto cp : cps) {
+    std::printf("0x%04X", cp);
   }
 
   std::printf("\nResult: %s\n", reinterpret_cast<char *>(buffer.data()));

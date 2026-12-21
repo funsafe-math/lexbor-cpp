@@ -14,8 +14,8 @@
 //}
 
 static void print_collection_elements(lexbor::collection &collection) {
-  for (size_t i = 0; i < collection.length(); i++) {
-    collection.at(i).serialize_pretty_to_stdout();
+  for (auto e : collection) {
+    e.serialize_pretty_to_stdout();
   }
   collection.clean();
 }

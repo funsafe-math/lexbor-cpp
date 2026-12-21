@@ -28,9 +28,10 @@ int main() {
   //  PRINT("Incoming HTML chunks:");
   std::cout << "Incoming HTML chunks";
 
-  for (size_t i = 0; html[i][0] != '\0'; i++) {
+  for (auto chunk : html) {
+    if (chunk.empty()) break;
     //    PRINT("%s", (const char *)html[i]);
-    std::cout << html[i] << '\n';
+    std::cout << chunk << '\n';
 
     //    status = lxb_html_document_parse_chunk(document, html[i],
     //                                           strlen((const char *)html[i]));
@@ -38,7 +39,7 @@ int main() {
     //    if (status != LXB_STATUS_OK) {
     //      FAILED("Failed to parse HTML chunk");
     //    }
-    document.parse_chunk(html[i]);
+    document.parse_chunk(chunk);
   }
 
   //  status = lxb_html_document_parse_chunk_end(document);

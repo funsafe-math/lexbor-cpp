@@ -8,7 +8,7 @@
 #include <fstream>
 #include <iostream>
 
-static void usage(void) {
+static void usage() {
   printf("Usage:\n");
   printf("    encoding <file-path-to-html>\n");
 }

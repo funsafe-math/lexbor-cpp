@@ -2,7 +2,7 @@
 #include <iostream>
 
 int main() {
-  const char *html[] = {
+  std::string_view html[] = {
       "<!DOCT",      "YPE htm",       "l>",           "<html><head>",
       "ti",          "tle>HTML chun", "ks parsing</", "title>",
       "</head><bod", "y><div cla",    "ss=",          "\"bestof",

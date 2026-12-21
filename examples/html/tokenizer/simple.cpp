@@ -27,7 +27,7 @@ static void token_callback(lexbor::token &token) {
 
     if (view.value_begin != nullptr) {
       // Get original quote
-      char qo = static_cast<char>(*view.value_begin);
+      char qo = *view.value_begin;
 
       // Attribute have no quote
       if (qo == '=')

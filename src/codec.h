@@ -6,6 +6,58 @@
 
 namespace lexbor {
 
+enum class encoding : unsigned char {
+  default_ = LXB_ENCODING_DEFAULT,
+  auto_ = LXB_ENCODING_AUTO,
+  undefined = LXB_ENCODING_UNDEFINED,
+  big5 = LXB_ENCODING_BIG5,
+  euc_jp = LXB_ENCODING_EUC_JP,
+  euc_kr = LXB_ENCODING_EUC_KR,
+  gbk = LXB_ENCODING_GBK,
+  ibm866 = LXB_ENCODING_IBM866,
+  iso_2022_jp = LXB_ENCODING_ISO_2022_JP,
+  iso_8859_10 = LXB_ENCODING_ISO_8859_10,
+  iso_8859_13 = LXB_ENCODING_ISO_8859_13,
+  iso_8859_14 = LXB_ENCODING_ISO_8859_14,
+  iso_8859_15 = LXB_ENCODING_ISO_8859_15,
+  iso_8859_16 = LXB_ENCODING_ISO_8859_16,
+  iso_8859_2 = LXB_ENCODING_ISO_8859_2,
+  iso_8859_3 = LXB_ENCODING_ISO_8859_3,
+  iso_8859_4 = LXB_ENCODING_ISO_8859_4,
+  iso_8859_5 = LXB_ENCODING_ISO_8859_5,
+  iso_8859_6 = LXB_ENCODING_ISO_8859_6,
+  iso_8859_7 = LXB_ENCODING_ISO_8859_7,
+  iso_8859_8 = LXB_ENCODING_ISO_8859_8,
+  iso_8859_8_i = LXB_ENCODING_ISO_8859_8_I,
+  koi8_r = LXB_ENCODING_KOI8_R,
+  koi8_u = LXB_ENCODING_KOI8_U,
+  shift_jis = LXB_ENCODING_SHIFT_JIS,
+  utf_16be = LXB_ENCODING_UTF_16BE,
+  utf_16le = LXB_ENCODING_UTF_16LE,
+  utf_8 = LXB_ENCODING_UTF_8,
+  gb18030 = LXB_ENCODING_GB18030,
+  macintosh = LXB_ENCODING_MACINTOSH,
+  replacement = LXB_ENCODING_REPLACEMENT,
+  windows_1250 = LXB_ENCODING_WINDOWS_1250,
+  windows_1251 = LXB_ENCODING_WINDOWS_1251,
+  windows_1252 = LXB_ENCODING_WINDOWS_1252,
+  windows_1253 = LXB_ENCODING_WINDOWS_1253,
+  windows_1254 = LXB_ENCODING_WINDOWS_1254,
+  windows_1255 = LXB_ENCODING_WINDOWS_1255,
+  windows_1256 = LXB_ENCODING_WINDOWS_1256,
+  windows_1257 = LXB_ENCODING_WINDOWS_1257,
+  windows_1258 = LXB_ENCODING_WINDOWS_1258,
+  windows_874 = LXB_ENCODING_WINDOWS_874,
+  x_mac_cyrillic = LXB_ENCODING_X_MAC_CYRILLIC,
+  x_user_defined = LXB_ENCODING_X_USER_DEFINED,
+};
+
+// C++ enum overload: same values, IDE-completable.
+inline const lxb_encoding_data_t *
+encoding_data(encoding e) {
+  return lxb_encoding_data(static_cast<lxb_encoding_t>(e));
+}
+
 inline const lxb_encoding_data_t *encoding_data(lxb_encoding_t id) {
   return lxb_encoding_data(id);
 }

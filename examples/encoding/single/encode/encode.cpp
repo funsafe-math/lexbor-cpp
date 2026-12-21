@@ -14,7 +14,7 @@ int main() {
                            0x0442, 0x002C, 0x0020, 0x043C, 0x0438,
                            0x0440, 0x0021, 0};
 
-  auto *encoding = lexbor::encoding_data(LXB_ENCODING_UTF_8);
+  auto *encoding = lexbor::encoding_data(lexbor::encoding::utf_8);
 
   encode.init_single(encoding);
 

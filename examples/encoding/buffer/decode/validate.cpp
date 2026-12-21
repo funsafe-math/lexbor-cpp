@@ -12,7 +12,7 @@ int main() {
   const lxb_char_t *end = data + std::strlen((const char *)data);
 
   // Initialization
-  auto *encoding = lexbor::encoding_data(LXB_ENCODING_UTF_8);
+  auto *encoding = lexbor::encoding_data(lexbor::encoding::utf_8);
 
   decode.init(encoding, cp, sizeof(cp) / sizeof(lxb_codepoint_t));
 

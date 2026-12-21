@@ -37,7 +37,8 @@ static void op_css() {
 static void op_url() {
   lexbor::url_parser up;
   auto u = lexbor::url::parse(up, nullptr, "https://ex.org/a?b=c#d");
-  (void)u.host();
+  auto cb = [](const lxb_char_t *, size_t, void *) -> unsigned int { return LXB_STATUS_OK; };
+  (void)u.host(cb, nullptr);
 }
 static void op_tokenizer() {
   lexbor::tokenizer tok;
@@ -51,6 +52,7 @@ int main(int argc, char **argv) {
   const char *want = argc > 1 ? argv[1] : "document";
   size_t n = argc > 2 ? std::strtoul(argv[2], nullptr, 10) : 1;
   g_fail_at = n;
+  try {
   if (std::strcmp(want, "document") == 0)
     op_document();
   else if (std::strcmp(want, "css") == 0)
@@ -59,5 +61,9 @@ int main(int argc, char **argv) {
     op_url();
   else if (std::strcmp(want, "tokenizer") == 0)
     op_tokenizer();
+  } catch (const std::exception &e) {
+    std::fprintf(stderr, "caught: %s\n", e.what());
+    return 3;
+  }
   return 0;
 }

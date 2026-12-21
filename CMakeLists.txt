@@ -56,6 +56,10 @@ include(CTest)
 add_subdirectory(examples)
 add_subdirectory(tests)
 
+if(LEXBOR_FUZZ)
+  add_subdirectory(tools/fuzz)
+endif()
+
 # ASan/UBSan torture harness (tools/torture.cpp); run manually, not via ctest.
 add_executable(torture tools/torture.cpp)
 target_link_libraries(torture lexbor_wrapper)

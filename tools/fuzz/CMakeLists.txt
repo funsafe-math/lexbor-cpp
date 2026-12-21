@@ -1,0 +1,6 @@
+foreach(target fuzz_html fuzz_css fuzz_tokenizer fuzz_url)
+  add_executable(${target} ${target}.cpp)
+  target_link_libraries(${target} lexbor_wrapper)
+  target_compile_options(${target} PRIVATE -fsanitize=fuzzer,address,undefined)
+  target_link_options(${target} PRIVATE -fsanitize=fuzzer,address,undefined)
+endforeach()

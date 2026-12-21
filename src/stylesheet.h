@@ -10,6 +10,7 @@ namespace lexbor {
 // Owns lxb_css_stylesheet_t.
 class stylesheet {
   lxb_css_stylesheet_t *m_sst = nullptr;
+  css_parser *m_owner = nullptr;
 
 public:
   stylesheet() {
@@ -17,12 +18,20 @@ public:
     if (m_sst == nullptr)
       throw std::runtime_error("Failed to create stylesheet");
   }
-  ~stylesheet() { lxb_css_stylesheet_destroy(m_sst, true); }
+  ~stylesheet() {
+    lxb_css_stylesheet_destroy(m_sst, true);
+    // lxb_css_stylesheet_parse aliases sst->memory into parser->memory;
+    // drop the dangling alias so ~css_parser does not double-free.
+    if (m_owner != nullptr) {
+      m_owner->get()->memory = nullptr;
+    }
+  }
 
   stylesheet(const stylesheet &) = delete;
   stylesheet &operator=(const stylesheet &) = delete;
 
   void parse(css_parser &parser, const string_view css) {
+    m_owner = &parser;
     auto status =
         lxb_css_stylesheet_parse(m_sst, parser.get(), css.data(), css.size());
     if (status != LXB_STATUS_OK)

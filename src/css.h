@@ -32,19 +32,26 @@ public:
 // Owns lxb_css_parser_t.
 class css_parser {
   lxb_css_parser_t *m_parser = nullptr;
+  bool m_own_memory = true;
 
 public:
   css_parser() {
     m_parser = lxb_css_parser_create();
     if (m_parser == nullptr)
       throw std::runtime_error("Failed to create CSS parser");
+    m_parser->memory = nullptr;
     auto status = lxb_css_parser_init(m_parser, NULL);
     if (status != LXB_STATUS_OK) {
       lxb_css_parser_destroy(m_parser, true);
       throw exception(status);
     }
   }
-  ~css_parser() { lxb_css_parser_destroy(m_parser, true); }
+  ~css_parser() {
+    if (m_own_memory && m_parser->memory != nullptr) {
+      lxb_css_memory_destroy(m_parser->memory, true);
+    }
+    lxb_css_parser_destroy(m_parser, true);
+  }
 
   css_parser(const css_parser &) = delete;
   css_parser &operator=(const css_parser &) = delete;
@@ -54,8 +61,10 @@ public:
   lxb_css_parser_t *get() const { return m_parser; }
 
   void memory_set(css_memory &mem) {
-    lxb_css_parser_memory_set(m_parser, mem.get());
+    m_own_memory = false;
+    m_parser->memory = mem.get();
   }
+
   void selectors_set(struct css_selectors &sel);
 };
 
@@ -74,7 +83,10 @@ public:
       throw exception(status);
     }
   }
-  ~css_selectors() { lxb_css_selectors_destroy(m_sel, true); }
+  ~css_selectors() {
+    lxb_css_selectors_clean(m_sel);
+    lxb_css_selectors_destroy(m_sel, true);
+  }
 
   css_selectors(const css_selectors &) = delete;
   css_selectors &operator=(const css_selectors &) = delete;

@@ -9,7 +9,7 @@ namespace lexbor {
 class hash {
 public:
   hash(lexbor_hash_t *hash_p) : ptr(hash_p) {}
-  ~hash() { lxb_hash_destroy(ptr, false); }
+  ~hash() { lexbor_hash_destroy(ptr, false); }
 
   void create();
 

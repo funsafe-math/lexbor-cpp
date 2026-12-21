@@ -15,6 +15,7 @@ public:
 
   // TODO: collection can only be moved
   collection(collection &) = delete;
+  collection &operator=(const collection &) = delete;
   collection(collection &&);
   ~collection();
 

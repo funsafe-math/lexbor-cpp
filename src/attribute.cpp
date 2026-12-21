@@ -7,7 +7,7 @@ const string_view attribute::qualified_name() {
   size_t tmp_len;
   auto *name = lxb_dom_attr_qualified_name(ptr, &tmp_len);
   if (name == nullptr) {
-    return "";
+    throw std::runtime_error("Failed to get attribute qualified name");
   }
   return string_view(name, tmp_len);
 }
@@ -16,7 +16,7 @@ const string_view attribute::value() {
   size_t tmp_len;
   auto *name = lxb_dom_attr_value(ptr, &tmp_len);
   if (name == nullptr) {
-    return "";
+    throw std::runtime_error("Failed to get attribute value");
   }
   return string_view(name, tmp_len);
 }

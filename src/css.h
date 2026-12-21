@@ -16,8 +16,10 @@ public:
     if (m_mem == nullptr)
       throw std::runtime_error("Failed to create CSS memory");
     auto status = lxb_css_memory_init(m_mem, prepare_count);
-    if (status != LXB_STATUS_OK)
+    if (status != LXB_STATUS_OK) {
+      lxb_css_memory_destroy(m_mem, true);
       throw exception(status);
+    }
   }
   ~css_memory() { lxb_css_memory_destroy(m_mem, true); }
 
@@ -37,8 +39,10 @@ public:
     if (m_parser == nullptr)
       throw std::runtime_error("Failed to create CSS parser");
     auto status = lxb_css_parser_init(m_parser, NULL);
-    if (status != LXB_STATUS_OK)
+    if (status != LXB_STATUS_OK) {
+      lxb_css_parser_destroy(m_parser, true);
       throw exception(status);
+    }
   }
   ~css_parser() { lxb_css_parser_destroy(m_parser, true); }
 
@@ -65,8 +69,10 @@ public:
     if (m_sel == nullptr)
       throw std::runtime_error("Failed to create CSS selectors");
     auto status = lxb_css_selectors_init(m_sel);
-    if (status != LXB_STATUS_OK)
+    if (status != LXB_STATUS_OK) {
+      lxb_css_selectors_destroy(m_sel, true);
       throw exception(status);
+    }
   }
   ~css_selectors() { lxb_css_selectors_destroy(m_sel, true); }
 
@@ -89,7 +95,6 @@ public:
   }
   selector_list &operator=(selector_list &&other) noexcept {
     if (this != &other) {
-      lxb_css_selector_list_destroy_memory(m_list);
       m_list = other.m_list;
       other.m_list = nullptr;
     }

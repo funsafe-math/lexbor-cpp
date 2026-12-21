@@ -28,7 +28,9 @@ int main(int argc, const char *argv[]) {
   lexbor::stylesheet sst;
   sst.parse(parser, lexbor::string_view(css));
 
-  lexbor::css_rule_serialize(sst.root(), callback, nullptr);
+  if (lexbor::css_rule_serialize(sst.root(), callback, nullptr) != LXB_STATUS_OK) {
+    return EXIT_FAILURE;
+  }
   std::cout << '\n';
 
   return EXIT_SUCCESS;

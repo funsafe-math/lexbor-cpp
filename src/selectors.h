@@ -18,8 +18,10 @@ public:
     if (m_sel == nullptr)
       throw std::runtime_error("Failed to create selectors object");
     auto status = lxb_selectors_init(m_sel);
-    if (status != LXB_STATUS_OK)
+    if (status != LXB_STATUS_OK) {
+      lxb_selectors_destroy(m_sel, true);
       throw exception(status);
+    }
   }
   ~selectors() { lxb_selectors_destroy(m_sel, true); }
 
@@ -28,7 +30,7 @@ public:
 
   void opt_set(lxb_selectors_opt_t opt) { lxb_selectors_opt_set(m_sel, opt); }
 
-  lxb_status_t find(lxb_dom_node_t *root, const selector_list &list,
+  [[nodiscard]] lxb_status_t find(lxb_dom_node_t *root, const selector_list &list,
                     selectors_cb_f cb, void *ctx) {
     return lxb_selectors_find(m_sel, root, list.get(), cb, ctx);
   }

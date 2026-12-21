@@ -57,6 +57,25 @@ ctest --test-dir build       # 58 tests: examples + hardened + path coverage
 Optional: `-DLEXBOR_HARDENED=ON` (default in Debug) enables runtime argument checks;
 `-DLEXBOR_FUZZ=ON` builds libFuzzer harnesses in `tools/fuzz/`.
 
+## Using in your project
+
+FetchContent the repo and link `lexbor_wrapper`; see `examples/consumer/` for a
+complete minimal project:
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(lexbor_cpp
+  GIT_REPOSITORY https://github.com/funsafe-math/lexbor-cpp.git
+  GIT_TAG master)
+FetchContent_MakeAvailable(lexbor_cpp)
+
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE lexbor_wrapper)
+```
+
+`-DLEXBOR_CPP_URL` / `-DLEXBOR_CPP_TAG` override repository and tag (useful for
+local checkouts or pinned releases).
+
 ## Examples
 
 `examples/` ports every upstream lexbor example to C++: HTML parsing and chunked

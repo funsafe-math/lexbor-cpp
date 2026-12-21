@@ -1,5 +1,5 @@
-#include "exception.h"
 #include "hash.h"
+#include "exception.h"
 
 namespace lexbor {
 

@@ -17,7 +17,8 @@ int main() {
   if (!buf.empty() && buf.back() == '\r')
     buf.pop_back();
 
-  auto status = lexbor::punycode_decode(lexbor::string_view(buf), callback, nullptr);
+  auto status =
+      lexbor::punycode_decode(lexbor::string_view(buf), callback, nullptr);
   if (status != LXB_STATUS_OK) {
     std::cout << "Failed decode.\n";
     return EXIT_FAILURE;

@@ -23,8 +23,9 @@ public:
   idna(const idna &) = delete;
   idna &operator=(const idna &) = delete;
 
-  lxb_status_t to_ascii(const string_view data, lexbor_serialize_cb_f cb,
-                        void *ctx, lxb_unicode_idna_flag_t flags = static_cast<lxb_unicode_idna_flag_t>(0)) {
+  lxb_status_t to_ascii(
+      const string_view data, lexbor_serialize_cb_f cb, void *ctx,
+      lxb_unicode_idna_flag_t flags = static_cast<lxb_unicode_idna_flag_t>(0)) {
     return lxb_unicode_idna_to_ascii(
         &m_idna, reinterpret_cast<const lxb_char_t *>(data.data()), data.size(),
         cb, ctx, flags);

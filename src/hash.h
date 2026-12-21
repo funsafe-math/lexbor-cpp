@@ -6,8 +6,7 @@
 
 namespace lexbor {
 
-class hash
-{
+class hash {
 public:
   hash(lexbor_hash_t *hash_p) : ptr(hash_p) {}
 

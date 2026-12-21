@@ -64,8 +64,7 @@ class encoder {
   lxb_encoding_encode_t m_e{};
 
 public:
-  void init(const lxb_encoding_data_t *encoding, lxb_char_t *buf,
-            size_t size) {
+  void init(const lxb_encoding_data_t *encoding, lxb_char_t *buf, size_t size) {
     m_enc = encoding;
     auto status = lxb_encoding_encode_init(&m_e, encoding, buf, size);
     if (status != LXB_STATUS_OK)

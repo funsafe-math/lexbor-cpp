@@ -46,10 +46,10 @@ int main() {
   std::cout << "Input HTML:\n" << html << "\n\n";
   std::cout << "Get CSS property width and height form div element:\n";
 
-  (void) lexbor::css_rule_declaration_serialize(width, callback, nullptr);
+  (void)lexbor::css_rule_declaration_serialize(width, callback, nullptr);
   std::cout << '\n';
 
-  (void) lexbor::css_rule_declaration_serialize(height, callback, nullptr);
+  (void)lexbor::css_rule_declaration_serialize(height, callback, nullptr);
   std::cout << '\n';
 
   lexbor::style_destroy(doc);

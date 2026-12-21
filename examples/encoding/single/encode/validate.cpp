@@ -11,10 +11,9 @@ int main() {
   const lxb_char_t *end = data + sizeof(buffer);
 
   // Unicode code points for encoding
-  lxb_codepoint_t cps[] = {0x041F, 0x0440, 0x0438, 0x0432, 0x0435, 0x0442,
-                           0x002C,
-                           0x110000, /* <-- bad code point */
-                           0x0020, 0x043C, 0x0438, 0x0440, 0x0021, 0};
+  lxb_codepoint_t cps[] = {0x041F, 0x0440,   0x0438, 0x0432, 0x0435, 0x0442,
+                           0x002C, 0x110000, /* <-- bad code point */
+                           0x0020, 0x043C,   0x0438, 0x0440, 0x0021, 0};
 
   auto *encoding = lexbor::encoding_data(LXB_ENCODING_UTF_8);
 
@@ -55,7 +54,7 @@ int main() {
   // Terminate string
   *data = 0x00;
 
-  std::printf("\nResult: %s\n", (char *) buffer);
+  std::printf("\nResult: %s\n", (char *)buffer);
 
   return EXIT_SUCCESS;
 }

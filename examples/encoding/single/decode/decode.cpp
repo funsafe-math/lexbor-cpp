@@ -6,8 +6,8 @@ int main() {
   lexbor::decoder decode;
 
   // Prepare buffer
-  const lxb_char_t *data = (const lxb_char_t *) "Привет, мир!";
-  const lxb_char_t *end = data + std::strlen((const char *) data);
+  const lxb_char_t *data = (const lxb_char_t *)"Привет, мир!";
+  const lxb_char_t *end = data + std::strlen((const char *)data);
   const lxb_char_t *pos;
 
   // Initialization
@@ -16,7 +16,7 @@ int main() {
   decode.init_single(encoding);
 
   std::printf("Decode single UTF-8 code points from \"%s\":\n",
-              (const char *) data);
+              (const char *)data);
 
   while (data < end) {
     pos = data;
@@ -26,7 +26,7 @@ int main() {
       continue;
     }
 
-    std::printf("%.*s: 0x%04X\n", (int) (data - pos), pos, cp);
+    std::printf("%.*s: 0x%04X\n", (int)(data - pos), pos, cp);
   }
 
   return EXIT_SUCCESS;

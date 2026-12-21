@@ -3,10 +3,10 @@
 
 int main() {
   const char *html[] = {
-      "<!DOCT", "YPE htm",  "l>",         "<html><head>", "ti",
-      "tle>HTML chun", "ks parsing</", "title>",       "</head><bod",
-      "y><div cla", "ss=",        "\"bestof", "class",        "\">",
-      "good for me", "</div>",
+      "<!DOCT",      "YPE htm",       "l>",           "<html><head>",
+      "ti",          "tle>HTML chun", "ks parsing</", "title>",
+      "</head><bod", "y><div cla",    "ss=",          "\"bestof",
+      "class",       "\">",           "good for me",  "</div>",
   };
 
   lexbor::parser parser;

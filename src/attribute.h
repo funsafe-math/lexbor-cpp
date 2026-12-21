@@ -1,6 +1,6 @@
 #pragma once
-#include "utils.h"
 #include "harden.h"
+#include "utils.h"
 #include <lexbor/dom/interfaces/attr.h>
 #include <stdexcept>
 #include <string_view>
@@ -8,8 +8,7 @@
 namespace lexbor {
 class document;
 
-class attribute
-{
+class attribute {
 public:
   attribute(lxb_dom_attr_t *attribute) : ptr(attribute) {
     LEXBOR_CHECK(attribute != nullptr);

@@ -47,7 +47,11 @@ public:
 
   lxb_url_t *get() const { return m_url; }
   // Release ownership; caller must lxb_url_memory_destroy() or leak.
-  lxb_url_t *detach() { auto p = m_url; m_url = nullptr; return p; }
+  lxb_url_t *detach() {
+    auto p = m_url;
+    m_url = nullptr;
+    return p;
+  }
 
   url(const url &) = delete;
   url &operator=(const url &) = delete;

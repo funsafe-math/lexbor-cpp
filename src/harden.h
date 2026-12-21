@@ -7,19 +7,19 @@
 #ifdef LEXBOR_HARDENED
 
 // Null / invalid object pointer.
-#define LEXBOR_CHECK(cond)                                                       \
-  do {                                                                           \
-    if (!(cond)) {                                                               \
-      throw lexbor::exception(LXB_STATUS_ERROR_OBJECT_IS_NULL);                  \
-    }                                                                            \
+#define LEXBOR_CHECK(cond)                                                     \
+  do {                                                                         \
+    if (!(cond)) {                                                             \
+      throw lexbor::exception(LXB_STATUS_ERROR_OBJECT_IS_NULL);                \
+    }                                                                          \
   } while (0)
 
 // Invalid argument value (empty string, out-of-range index, ...).
-#define LEXBOR_CHECK_ARG(cond)                                                   \
-  do {                                                                           \
-    if (!(cond)) {                                                               \
-      throw lexbor::exception(LXB_STATUS_ERROR_WRONG_ARGS);                      \
-    }                                                                            \
+#define LEXBOR_CHECK_ARG(cond)                                                 \
+  do {                                                                         \
+    if (!(cond)) {                                                             \
+      throw lexbor::exception(LXB_STATUS_ERROR_WRONG_ARGS);                    \
+    }                                                                          \
   } while (0)
 
 #else

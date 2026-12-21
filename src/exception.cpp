@@ -42,6 +42,4 @@ lexbor::exception::exception(const lxb_status_t _code) {
   this->code = static_cast<decltype(this->code)>(_code);
 }
 
-const char *lexbor::exception::what() {
-  return lexbor_enum_names[this->code];
-}
+const char *lexbor::exception::what() { return lexbor_enum_names[this->code]; }

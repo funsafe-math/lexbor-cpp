@@ -1,6 +1,6 @@
-#include "harden.h"
-#include "exception.h"
 #include "document.h"
+#include "exception.h"
+#include "harden.h"
 
 namespace lexbor {
 
@@ -91,7 +91,7 @@ lexbor::body_element document::body_element() {
 }
 
 element document::create_element(const string_view local_name,
-                         void *reserved_for_opt) {
+                                 void *reserved_for_opt) {
   LEXBOR_CHECK_ARG(!local_name.empty());
   return element(lxb_dom_document_create_element(
       &get_ptr()->dom_document, local_name.data(), local_name.size(),

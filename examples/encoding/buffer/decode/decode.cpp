@@ -7,8 +7,8 @@ int main() {
   lexbor::decoder decode;
 
   // Prepare buffer
-  const lxb_char_t *data = (const lxb_char_t *) "Привет, мир!";
-  const lxb_char_t *end = data + std::strlen((const char *) data);
+  const lxb_char_t *data = (const lxb_char_t *)"Привет, мир!";
+  const lxb_char_t *end = data + std::strlen((const char *)data);
 
   // Initialization
   auto *encoding = lexbor::encoding_data(LXB_ENCODING_UTF_8);
@@ -16,10 +16,10 @@ int main() {
   decode.init(encoding, cp, sizeof(cp) / sizeof(lxb_codepoint_t));
 
   std::printf("Decode UTF-8 string \"%s\" to code points:\n",
-              (const char *) data);
+              (const char *)data);
 
   // Decode
-  (void) decode.decode(&data, end);
+  (void)decode.decode(&data, end);
 
   // Print result
   auto buf_length = decode.buf_used();

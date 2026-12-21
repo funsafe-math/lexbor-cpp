@@ -8,8 +8,8 @@ int main() {
   static const lxb_codepoint_t rep = LXB_ENCODING_REPLACEMENT_CODEPOINT;
 
   // Prepare buffer
-  const lxb_char_t *data = (const lxb_char_t *) "Привет,\x80 мир!";
-  const lxb_char_t *end = data + std::strlen((const char *) data);
+  const lxb_char_t *data = (const lxb_char_t *)"Привет,\x80 мир!";
+  const lxb_char_t *end = data + std::strlen((const char *)data);
 
   // Initialization
   auto *encoding = lexbor::encoding_data(LXB_ENCODING_UTF_8);
@@ -20,10 +20,10 @@ int main() {
 
   std::printf("Decode and replace invalid byte sequence in UTF-8 string "
               "\"%s\":\n",
-              (const char *) data);
+              (const char *)data);
 
   // Decode
-  (void) decode.decode(&data, end);
+  (void)decode.decode(&data, end);
 
   // Print result
   auto buf_length = decode.buf_used();

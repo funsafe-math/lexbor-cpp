@@ -26,8 +26,7 @@ static void token_callback(lexbor::token &token) {
       std::cout << "Value: "
                 << lexbor::string_view(view.raw_value, view.raw_value_size)
                 << '\n';
-    }
-    else {
+    } else {
       std::cout << "Value: <NOT SET>\n";
     }
 

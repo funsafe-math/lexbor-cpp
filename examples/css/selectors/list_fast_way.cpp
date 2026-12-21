@@ -46,19 +46,17 @@ int main() {
       std::cout << "failed\n";
 
       static const lxb_char_t indent[] = "    ";
-      (void) lxb_css_log_serialize(parser.log(), callback, nullptr, indent,
-                                   sizeof(indent) - 1);
+      (void)lxb_css_log_serialize(parser.log(), callback, nullptr, indent,
+                                  sizeof(indent) - 1);
       std::cout << '\n';
-    }
-    else if (lxb_css_log_length(parser.log()) != 0) {
+    } else if (lxb_css_log_length(parser.log()) != 0) {
       std::cout << "warning\n";
 
       static const lxb_char_t indent[] = "    ";
-      (void) lxb_css_log_serialize(parser.log(), callback, nullptr, indent,
-                                   sizeof(indent) - 1);
+      (void)lxb_css_log_serialize(parser.log(), callback, nullptr, indent,
+                                  sizeof(indent) - 1);
       std::cout << '\n';
-    }
-    else {
+    } else {
       std::cout << "ok\n";
     }
   } while (slctrs[++i] != nullptr);
@@ -71,10 +69,9 @@ int main() {
     std::cout << i + 1 << ") ";
 
     if (lists[i].get() != nullptr) {
-      (void) lists[i].serialize(callback, nullptr);
+      (void)lists[i].serialize(callback, nullptr);
       std::cout << '\n';
-    }
-    else {
+    } else {
       std::cout << "-Empty result-\n";
     }
   } while (slctrs[++i] != nullptr);

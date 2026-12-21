@@ -69,9 +69,8 @@ int main(int argc, const char *argv[]) {
   if (to->encoding == LXB_ENCODING_UTF_8) {
     encode.replace_set(LXB_ENCODING_REPLACEMENT_BYTES,
                        LXB_ENCODING_REPLACEMENT_SIZE);
-  }
-  else {
-    encode.replace_set((const lxb_char_t *) "?", 1);
+  } else {
+    encode.replace_set((const lxb_char_t *)"?", 1);
   }
 
   do {
@@ -80,14 +79,13 @@ int main(int argc, const char *argv[]) {
     if (size != sizeof(inbuf)) {
       if (std::feof(stdin)) {
         loop = false;
-      }
-      else {
+      } else {
         return EXIT_FAILURE;
       }
     }
 
     // Decode incoming data
-    data = (const lxb_char_t *) inbuf;
+    data = (const lxb_char_t *)inbuf;
     end = data + size;
 
     do {
@@ -125,13 +123,13 @@ int main(int argc, const char *argv[]) {
    * If there was not enough data to create the code point,
    * then the replacement character will put to the buffer.
    */
-  (void) decode.finish();
+  (void)decode.finish();
 
   if (decode.buf_used()) {
     cp_ref = cp;
     cp_end = cp + decode.buf_used();
 
-    (void) encode.encode(&cp_ref, cp_end);
+    (void)encode.encode(&cp_ref, cp_end);
     size = encode.buf_used();
 
     if (std::fwrite(outbuf, 1, size, stdout) != size) {
@@ -143,7 +141,7 @@ int main(int argc, const char *argv[]) {
    * Second: finish encoding.
    * The truth is that this is only necessary for one encoding: iso-2022-jp.
    */
-  (void) encode.finish();
+  (void)encode.finish();
   size = encode.buf_used();
 
   if (size != 0) {

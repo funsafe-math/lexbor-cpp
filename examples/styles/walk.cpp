@@ -13,7 +13,8 @@ static lxb_status_t callback(const lxb_char_t *data, size_t len, void *) {
 static lxb_status_t walk_cb(lxb_dom_element_t *,
                             const lxb_css_rule_declaration_t *declr, void *,
                             lxb_css_selector_specificity_t spec, bool) {
-  auto status = lexbor::css_rule_declaration_serialize(declr, callback, nullptr);
+  auto status =
+      lexbor::css_rule_declaration_serialize(declr, callback, nullptr);
   if (status != LXB_STATUS_OK) {
     return status;
   }
@@ -22,16 +23,16 @@ static lxb_status_t walk_cb(lxb_dom_element_t *,
 
   std::cout << "    Name: ";
 
-  status = lxb_css_property_serialize_name(declr->u.user, declr->type,
-                                           callback, nullptr);
+  status = lxb_css_property_serialize_name(declr->u.user, declr->type, callback,
+                                           nullptr);
   if (status != LXB_STATUS_OK) {
     return status;
   }
 
   std::cout << "\n    Value: ";
 
-  status = lxb_css_property_serialize(declr->u.user, declr->type, callback,
-                                      nullptr);
+  status =
+      lxb_css_property_serialize(declr->u.user, declr->type, callback, nullptr);
   if (status != LXB_STATUS_OK) {
     return status;
   }

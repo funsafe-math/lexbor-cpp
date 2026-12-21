@@ -1,29 +1,28 @@
 // Verifies the LEXBOR_HARDENED runtime checks actually fire.
 // Without LEXBOR_HARDENED the checks compile away, so the assertions are
 // skipped and the binary exits 0.
-#include "document.h"
-#include "node.h"
-#include "element.h"
 #include "attribute.h"
 #include "body_element.h"
+#include "document.h"
+#include "element.h"
+#include "node.h"
 #include <exception>
 #include <iostream>
 
 static int failures = 0;
 
-#define EXPECT_THROWS(expr)                                                      \
-  do {                                                                           \
-    bool threw = false;                                                          \
-    try {                                                                        \
-      expr;                                                                      \
-    }                                                                            \
-    catch (const std::exception &) {                                             \
-      threw = true;                                                              \
-    }                                                                            \
-    if (!threw) {                                                                \
-      std::cerr << "FAIL: no throw: " << #expr << '\n';                         \
-      ++failures;                                                                \
-    }                                                                            \
+#define EXPECT_THROWS(expr)                                                    \
+  do {                                                                         \
+    bool threw = false;                                                        \
+    try {                                                                      \
+      expr;                                                                    \
+    } catch (const std::exception &) {                                         \
+      threw = true;                                                            \
+    }                                                                          \
+    if (!threw) {                                                              \
+      std::cerr << "FAIL: no throw: " << #expr << '\n';                        \
+      ++failures;                                                              \
+    }                                                                          \
   } while (0)
 
 int main() {

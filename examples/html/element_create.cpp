@@ -44,6 +44,5 @@ int main() {
   std::cout << "\nTree after create elements:";
   document.serialize();
 
-
   return 0;
 }

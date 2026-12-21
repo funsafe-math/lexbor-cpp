@@ -1,25 +1,23 @@
 // Convert html tag tree into s-expression string in stdout.
 #include "document.h"
-#include <lexbor/dom/interface.h>
 #include <fstream>
 #include <iostream>
+#include <lexbor/dom/interface.h>
 #include <sstream>
 
-static lxb_status_t tree_walker(lxb_dom_node_t *node,
-                                lxb_status_t (*cb)(const lxb_char_t *, size_t,
-                                                   void *),
-                                void *ctx);
+static lxb_status_t
+tree_walker(lxb_dom_node_t *node,
+            lxb_status_t (*cb)(const lxb_char_t *, size_t, void *), void *ctx);
 
-static lxb_status_t attributes(lxb_dom_node_t *node,
-                               lxb_status_t (*cb)(const lxb_char_t *, size_t,
-                                                  void *),
-                               void *ctx);
+static lxb_status_t
+attributes(lxb_dom_node_t *node,
+           lxb_status_t (*cb)(const lxb_char_t *, size_t, void *), void *ctx);
 
 static const lxb_char_t *const lp = (const lxb_char_t *)("(");
 static const lxb_char_t *const rp = (const lxb_char_t *)(")");
-static const lxb_char_t sp[] = { ' ', 0x27, 0 };
+static const lxb_char_t sp[] = {' ', 0x27, 0};
 static const lxb_char_t *const spv = sp;
-static const lxb_char_t qp[] = { 0x27, 0 };
+static const lxb_char_t qp[] = {0x27, 0};
 static const lxb_char_t *const qv = qp;
 
 static lxb_status_t serialize_cb(const lxb_char_t *data, size_t len, void *) {
@@ -45,17 +43,18 @@ int main(int argc, const char *argv[]) {
   lexbor::document document;
   document.parse(lexbor::string_view(html));
 
-  tree_walker(lxb_dom_interface_node(static_cast<lxb_html_document_t *>(document))->first_child,
-              serialize_cb, nullptr);
+  tree_walker(
+      lxb_dom_interface_node(static_cast<lxb_html_document_t *>(document))
+          ->first_child,
+      serialize_cb, nullptr);
   std::cout << '\n';
 
   return EXIT_SUCCESS;
 }
 
-static lxb_status_t tree_walker(lxb_dom_node_t *node,
-                                lxb_status_t (*cb)(const lxb_char_t *, size_t,
-                                                   void *),
-                                void *ctx) {
+static lxb_status_t
+tree_walker(lxb_dom_node_t *node,
+            lxb_status_t (*cb)(const lxb_char_t *, size_t, void *), void *ctx) {
   lxb_status_t status;
   lxb_html_template_element_t *temp;
   lxb_dom_node_t *root = node->parent;
@@ -94,15 +93,13 @@ static lxb_status_t tree_walker(lxb_dom_node_t *node,
       }
 
       skip_it = false;
-    }
-    else {
+    } else {
       skip_it = true;
     }
 
     if (!skip_it && node->first_child != nullptr) {
       node = node->first_child;
-    }
-    else {
+    } else {
       while (node != root && node->next == nullptr) {
         if (node->type == LXB_DOM_NODE_TYPE_ELEMENT) {
           status = cb(rp, 1, ctx);
@@ -129,10 +126,9 @@ static lxb_status_t tree_walker(lxb_dom_node_t *node,
   return LXB_STATUS_OK;
 }
 
-static lxb_status_t attributes(lxb_dom_node_t *node,
-                               lxb_status_t (*cb)(const lxb_char_t *, size_t,
-                                                  void *),
-                               void *ctx) {
+static lxb_status_t
+attributes(lxb_dom_node_t *node,
+           lxb_status_t (*cb)(const lxb_char_t *, size_t, void *), void *ctx) {
   lxb_status_t status;
   lxb_dom_attr_t *attr;
   const lxb_char_t *data;

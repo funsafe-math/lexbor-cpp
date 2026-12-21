@@ -5,8 +5,7 @@
 
 namespace lexbor {
 
-class collection
-{
+class collection {
 public:
   collection(document &document, size_t start_list_size = 16);
   size_t length() const;
@@ -32,8 +31,7 @@ public:
 
   public:
     explicit element_iterator(collection *_col, size_t ix)
-        : idx(ix), col(_col) {
-    }
+        : idx(ix), col(_col) {}
     element_iterator &operator++();
     element_iterator &operator--();
     element_iterator operator++(int);

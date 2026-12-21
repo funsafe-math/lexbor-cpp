@@ -25,26 +25,27 @@ element_style_by_name(element &el, const string_view name) {
 }
 
 // Computed declaration for an element by property id, or null.
-inline const lxb_css_rule_declaration_t *
-element_style_by_id(element &el, uintptr_t id) {
+inline const lxb_css_rule_declaration_t *element_style_by_id(element &el,
+                                                             uintptr_t id) {
   return lxb_html_element_style_by_id(el, id);
 }
 
 inline lxb_status_t
 element_style_serialize(element &el, lexbor_serialize_cb_f cb, void *ctx) {
-  return lxb_html_element_style_serialize(
-      el, LXB_DOM_ELEMENT_STYLE_OPT_UNDEF, cb, ctx);
+  return lxb_html_element_style_serialize(el, LXB_DOM_ELEMENT_STYLE_OPT_UNDEF,
+                                          cb, ctx);
 }
 
-using style_walk_cb_f = lxb_status_t (*)(
-    lxb_dom_element_t *, const lxb_css_rule_declaration_t *, void *,
-    lxb_css_selector_specificity_t, bool);
+using style_walk_cb_f = lxb_status_t (*)(lxb_dom_element_t *,
+                                         const lxb_css_rule_declaration_t *,
+                                         void *, lxb_css_selector_specificity_t,
+                                         bool);
 
 inline lxb_status_t element_style_walk(element &el, style_walk_cb_f cb,
                                        void *ctx, bool main_only) {
-  return lxb_dom_element_style_walk(
-      reinterpret_cast<lxb_dom_element_t *>(static_cast<lxb_html_element_t *>(el)),
-      cb, ctx, main_only);
+  return lxb_dom_element_style_walk(reinterpret_cast<lxb_dom_element_t *>(
+                                        static_cast<lxb_html_element_t *>(el)),
+                                    cb, ctx, main_only);
 }
 
 } // namespace lexbor

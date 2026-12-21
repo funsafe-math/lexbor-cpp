@@ -51,14 +51,13 @@ int main(int argc, const char *argv[]) {
     if (read_size != sizeof(inbuf)) {
       if (std::feof(stdin)) {
         loop = false;
-      }
-      else {
+      } else {
         return EXIT_FAILURE;
       }
     }
 
     // Decode incoming data
-    data = (const lxb_char_t *) inbuf;
+    data = (const lxb_char_t *)inbuf;
     end = data + read_size;
 
     while (data < end) {
@@ -75,8 +74,7 @@ int main(int argc, const char *argv[]) {
       if (cp >= 0x00A0) {
         /* Code point is Unicode */
         std::printf("\\u%04X", cp);
-      }
-      else {
+      } else {
         /* Code point is ASCII */
         std::printf("\\x%02X", cp);
       }

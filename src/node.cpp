@@ -1,6 +1,6 @@
-#include "harden.h"
 #include "node.h"
 #include "document.h"
+#include "harden.h"
 #include <lexbor/html/serialize.h>
 
 namespace lexbor {

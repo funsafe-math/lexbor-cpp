@@ -28,44 +28,44 @@ int main() {
   std::cout << "Relative URL: " << url_str << '\n';
 
   std::cout << "Parsed URL: ";
-  (void) url.serialize(callback, nullptr);
+  (void)url.serialize(callback, nullptr);
   std::cout << '\n';
 
   std::cout << "Scheme: ";
-  (void) url.scheme(callback, nullptr);
+  (void)url.scheme(callback, nullptr);
   std::cout << '\n';
 
   std::cout << "Username: ";
-  (void) url.username(callback, nullptr);
+  (void)url.username(callback, nullptr);
   std::cout << '\n';
 
   std::cout << "Password: ";
-  (void) url.password(callback, nullptr);
+  (void)url.password(callback, nullptr);
   std::cout << '\n';
 
   std::cout << "Host (ASCII): ";
-  (void) url.host(callback, nullptr);
+  (void)url.host(callback, nullptr);
   std::cout << '\n';
 
   std::cout << "Host (Unicode): ";
-  (void) lxb_url_serialize_host_unicode(
-      &idna.get_ref(), lxb_url_host(url.get()), callback, nullptr);
+  (void)lxb_url_serialize_host_unicode(&idna.get_ref(), lxb_url_host(url.get()),
+                                       callback, nullptr);
   std::cout << '\n';
 
   std::cout << "Port: ";
-  (void) url.port(callback, nullptr);
+  (void)url.port(callback, nullptr);
   std::cout << '\n';
 
   std::cout << "Path: ";
-  (void) url.path(callback, nullptr);
+  (void)url.path(callback, nullptr);
   std::cout << '\n';
 
   std::cout << "Query: ";
-  (void) url.query(callback, nullptr);
+  (void)url.query(callback, nullptr);
   std::cout << '\n';
 
   std::cout << "Fragment: ";
-  (void) url.fragment(callback, nullptr);
+  (void)url.fragment(callback, nullptr);
   std::cout << '\n';
 
   return EXIT_SUCCESS;

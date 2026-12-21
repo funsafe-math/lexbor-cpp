@@ -23,7 +23,7 @@ int main() {
   std::printf("Encode code points to UTF-8 byte string:\n");
 
   // Encode
-  (void) encode.encode(&cps_ref, cps_end);
+  (void)encode.encode(&cps_ref, cps_end);
 
   // Terminate string
   buffer[encode.buf_used()] = 0x00;
@@ -35,7 +35,7 @@ int main() {
     std::printf("0x%04X", *cps_ref);
   }
 
-  std::printf("\nResult: %s\n", (char *) buffer);
+  std::printf("\nResult: %s\n", (char *)buffer);
 
   return EXIT_SUCCESS;
 }

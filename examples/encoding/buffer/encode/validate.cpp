@@ -8,10 +8,9 @@ int main() {
   lxb_char_t buffer[1024];
 
   // Unicode code points for encoding
-  lxb_codepoint_t cps[] = {0x041F, 0x0440, 0x0438, 0x0432, 0x0435, 0x0442,
-                           0x002C,
-                           0x110000, /* <-- bad code point */
-                           0x0020, 0x043C, 0x0438, 0x0440, 0x0021, 0};
+  lxb_codepoint_t cps[] = {0x041F, 0x0440,   0x0438, 0x0432, 0x0435, 0x0442,
+                           0x002C, 0x110000, /* <-- bad code point */
+                           0x0020, 0x043C,   0x0438, 0x0440, 0x0021, 0};
 
   const lxb_codepoint_t *cps_ref = cps;
   const lxb_codepoint_t *cps_end =
@@ -28,7 +27,7 @@ int main() {
   std::printf("Encode code points to UTF-8 byte string:\n");
 
   // Encode
-  (void) encode.encode(&cps_ref, cps_end);
+  (void)encode.encode(&cps_ref, cps_end);
 
   // Terminate string
   buffer[encode.buf_used()] = 0x00;
@@ -40,7 +39,7 @@ int main() {
     std::printf("0x%04X", *cps_ref);
   }
 
-  std::printf("\nResult: %s\n", (char *) buffer);
+  std::printf("\nResult: %s\n", (char *)buffer);
 
   return EXIT_SUCCESS;
 }

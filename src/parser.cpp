@@ -33,8 +33,8 @@ document parser::parse_chunk_begin() {
 }
 
 void parser::parse_chunk(const string_view chunk) {
-  auto status = lxb_html_parse_chunk_process(m_parser, chunk.data(),
-                                             chunk.size());
+  auto status =
+      lxb_html_parse_chunk_process(m_parser, chunk.data(), chunk.size());
   if (status != LXB_STATUS_OK) {
     throw exception(status);
   }

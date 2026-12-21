@@ -143,13 +143,12 @@ int main(int argc, const char *argv[]) {
     if (size != sizeof(inbuf)) {
       if (std::feof(stdin)) {
         loop = false;
-      }
-      else {
+      } else {
         return EXIT_FAILURE;
       }
     }
 
-    const lxb_char_t *data = (const lxb_char_t *) inbuf;
+    const lxb_char_t *data = (const lxb_char_t *)inbuf;
     const lxb_char_t *end = data + size;
 
     // Decode escaped code points and encode them.
@@ -165,7 +164,7 @@ int main(int argc, const char *argv[]) {
       if (state == 3) {
         // End of stream with pending escape.
         const lxb_codepoint_t *cps_end = cps + 1;
-        (void) encode.encode(&cps, cps_end);
+        (void)encode.encode(&cps, cps_end);
         auto used = encode.buf_used();
         if (used != 0) {
           std::fwrite(outbuf, 1, used, stdout);
@@ -176,7 +175,7 @@ int main(int argc, const char *argv[]) {
 
       if (state == 0) {
         const lxb_codepoint_t *cps_end = cps + 1;
-        (void) encode.encode(&cps, cps_end);
+        (void)encode.encode(&cps, cps_end);
         auto used = encode.buf_used();
         if (used != 0) {
           std::fwrite(outbuf, 1, used, stdout);
@@ -186,7 +185,7 @@ int main(int argc, const char *argv[]) {
     }
   } while (loop);
 
-  (void) encode.finish();
+  (void)encode.finish();
   auto used = encode.buf_used();
   if (used != 0) {
     std::fwrite(outbuf, 1, used, stdout);

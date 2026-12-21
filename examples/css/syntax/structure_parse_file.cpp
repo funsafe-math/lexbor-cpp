@@ -9,9 +9,9 @@ static lxb_status_t css_parse(lxb_css_parser_t *parser, const lxb_char_t *data,
 static bool css_blank_list_rules_next(lxb_css_parser_t *,
                                       const lxb_css_syntax_token_t *, void *);
 
-static lxb_status_t
-css_blank_list_rules_end(lxb_css_parser_t *, const lxb_css_syntax_token_t *,
-                         void *, bool);
+static lxb_status_t css_blank_list_rules_end(lxb_css_parser_t *,
+                                             const lxb_css_syntax_token_t *,
+                                             void *, bool);
 
 static const lxb_css_syntax_cb_at_rule_t *
 css_blank_at_rule_begin(lxb_css_parser_t *, const lxb_css_syntax_token_t *,
@@ -20,12 +20,13 @@ css_blank_at_rule_begin(lxb_css_parser_t *, const lxb_css_syntax_token_t *,
 static bool css_blank_at_rule_prelude(lxb_css_parser_t *,
                                       const lxb_css_syntax_token_t *, void *);
 
-static lxb_status_t css_blank_at_rule_prelude_end(
-    lxb_css_parser_t *, const lxb_css_syntax_token_t *, void *, bool);
+static lxb_status_t
+css_blank_at_rule_prelude_end(lxb_css_parser_t *,
+                              const lxb_css_syntax_token_t *, void *, bool);
 
 static const lxb_css_syntax_cb_block_t *
-css_blank_at_rule_block_begin(lxb_css_parser_t *, const lxb_css_syntax_token_t *,
-                              void *, void **);
+css_blank_at_rule_block_begin(lxb_css_parser_t *,
+                              const lxb_css_syntax_token_t *, void *, void **);
 
 static bool css_blank_at_rule_prelude_failed(lxb_css_parser_t *,
                                              const lxb_css_syntax_token_t *,
@@ -37,8 +38,7 @@ static lxb_status_t css_blank_at_rule_end(lxb_css_parser_t *,
 
 static const lxb_css_syntax_cb_qualified_rule_t *
 css_blank_qualified_rule_begin(lxb_css_parser_t *,
-                               const lxb_css_syntax_token_t *, void *,
-                               void **);
+                               const lxb_css_syntax_token_t *, void *, void **);
 
 static bool css_blank_qualified_rule_prelude(lxb_css_parser_t *,
                                              const lxb_css_syntax_token_t *,
@@ -47,24 +47,23 @@ static bool css_blank_qualified_rule_prelude(lxb_css_parser_t *,
 static lxb_status_t css_blank_qualified_rule_prelude_end(
     lxb_css_parser_t *, const lxb_css_syntax_token_t *, void *, bool);
 
-static const lxb_css_syntax_cb_block_t *
-css_blank_qualified_rule_block_begin(
+static const lxb_css_syntax_cb_block_t *css_blank_qualified_rule_block_begin(
     lxb_css_parser_t *, const lxb_css_syntax_token_t *, void *, void **);
 
-static bool css_blank_qualified_rule_prelude_failed(
-    lxb_css_parser_t *, const lxb_css_syntax_token_t *, void *);
+static bool
+css_blank_qualified_rule_prelude_failed(lxb_css_parser_t *,
+                                        const lxb_css_syntax_token_t *, void *);
 
 static lxb_status_t css_blank_qualified_rule_end(lxb_css_parser_t *,
                                                  const lxb_css_syntax_token_t *,
                                                  void *, bool);
 
-static bool
-css_blank_block_next(lxb_css_parser_t *, const lxb_css_syntax_token_t *,
-                     void *);
+static bool css_blank_block_next(lxb_css_parser_t *,
+                                 const lxb_css_syntax_token_t *, void *);
 
-static lxb_status_t
-css_blank_block_end(lxb_css_parser_t *, const lxb_css_syntax_token_t *, void *,
-                    bool);
+static lxb_status_t css_blank_block_end(lxb_css_parser_t *,
+                                        const lxb_css_syntax_token_t *, void *,
+                                        bool);
 
 static const lxb_css_syntax_cb_declarations_t *
 css_blank_declarations_begin(lxb_css_parser_t *, const lxb_css_syntax_token_t *,
@@ -75,26 +74,31 @@ css_blank_declaration_name(lxb_css_parser_t *, const lxb_css_syntax_token_t *,
                            void *, void **);
 
 static bool css_blank_declaration_value(lxb_css_parser_t *,
-                                        const lxb_css_syntax_token_t *,
-                                        void *);
+                                        const lxb_css_syntax_token_t *, void *);
 
 static lxb_status_t
 css_blank_declaration_end(lxb_css_parser_t *, void *, void *,
                           const lxb_css_syntax_token_t *,
                           lxb_css_syntax_declaration_offset_t *, bool, bool);
 
-static lxb_status_t css_blank_declarations_end(
-    lxb_css_parser_t *, const lxb_css_syntax_token_t *, void *, bool);
+static lxb_status_t css_blank_declarations_end(lxb_css_parser_t *,
+                                               const lxb_css_syntax_token_t *,
+                                               void *, bool);
 
 static bool css_blank_declarations_bad(lxb_css_parser_t *,
-                                       const lxb_css_syntax_token_t *,
-                                       void *);
+                                       const lxb_css_syntax_token_t *, void *);
 
-static const lxb_css_syntax_cb_base_t cb_list = { .failed = lxb_css_state_failed, .end = css_blank_list_rules_end };
-static const lxb_css_syntax_cb_base_t cb_at = { .failed = css_blank_at_rule_prelude_failed, .end = css_blank_at_rule_end };
-static const lxb_css_syntax_cb_base_t cb_q = { .failed = css_blank_qualified_rule_prelude_failed, .end = css_blank_qualified_rule_end };
-static const lxb_css_syntax_cb_base_t cb_block = { .failed = lxb_css_state_failed, .end = css_blank_block_end };
-static const lxb_css_syntax_cb_base_t cb_decl = { .failed = css_blank_declarations_bad, .end = css_blank_declarations_end };
+static const lxb_css_syntax_cb_base_t cb_list = {
+    .failed = lxb_css_state_failed, .end = css_blank_list_rules_end};
+static const lxb_css_syntax_cb_base_t cb_at = {
+    .failed = css_blank_at_rule_prelude_failed, .end = css_blank_at_rule_end};
+static const lxb_css_syntax_cb_base_t cb_q = {
+    .failed = css_blank_qualified_rule_prelude_failed,
+    .end = css_blank_qualified_rule_end};
+static const lxb_css_syntax_cb_base_t cb_block = {
+    .failed = lxb_css_state_failed, .end = css_blank_block_end};
+static const lxb_css_syntax_cb_base_t cb_decl = {
+    .failed = css_blank_declarations_bad, .end = css_blank_declarations_end};
 
 static const lxb_css_syntax_cb_list_rules_t lxb_css_blank_list_rules = {
     .cb = cb_list,
@@ -141,7 +145,7 @@ static void css_consule_tokens(lxb_css_parser_t *parser,
   std::cout << '\t';
 
   while (token != nullptr && token->type != LXB_CSS_SYNTAX_TOKEN__END) {
-    (void) lxb_css_syntax_token_serialize(token, token_cb_f, nullptr);
+    (void)lxb_css_syntax_token_serialize(token, token_cb_f, nullptr);
 
     lxb_css_syntax_parser_consume(parser);
     token = lxb_css_syntax_parser_token(parser);
@@ -167,9 +171,9 @@ int main(int argc, const char *argv[]) {
 
   lexbor::css_parser parser;
 
-  auto status = css_parse(parser.get(),
-                          reinterpret_cast<const lxb_char_t *>(css.data()),
-                          css.size());
+  auto status =
+      css_parse(parser.get(), reinterpret_cast<const lxb_char_t *>(css.data()),
+                css.size());
 
   std::cout << '\n';
 
@@ -195,9 +199,8 @@ static lxb_status_t css_parse(lxb_css_parser_t *parser, const lxb_char_t *data,
   return lxb_css_syntax_parser_run(parser);
 }
 
-static bool
-css_blank_list_rules_next(lxb_css_parser_t *parser,
-                          const lxb_css_syntax_token_t *, void *) {
+static bool css_blank_list_rules_next(lxb_css_parser_t *parser,
+                                      const lxb_css_syntax_token_t *, void *) {
   return lxb_css_parser_success(parser);
 }
 
@@ -211,7 +214,7 @@ static const lxb_css_syntax_cb_at_rule_t *
 css_blank_at_rule_begin(lxb_css_parser_t *, const lxb_css_syntax_token_t *token,
                         void *, void **) {
   std::cout << "At-Rule Begin\n\t";
-  (void) lxb_css_syntax_token_serialize(token, token_cb_f, nullptr);
+  (void)lxb_css_syntax_token_serialize(token, token_cb_f, nullptr);
   std::cout << '\n';
 
   return &lxb_css_blank_at_rule;
@@ -227,9 +230,9 @@ static bool css_blank_at_rule_prelude(lxb_css_parser_t *parser,
   return lxb_css_parser_success(parser);
 }
 
-static lxb_status_t css_blank_at_rule_prelude_end(lxb_css_parser_t *,
-                                                  const lxb_css_syntax_token_t *,
-                                                  void *, bool) {
+static lxb_status_t
+css_blank_at_rule_prelude_end(lxb_css_parser_t *,
+                              const lxb_css_syntax_token_t *, void *, bool) {
   std::cout << "At-Rule Prelude End\n";
 
   return LXB_STATUS_OK;
@@ -258,18 +261,16 @@ static lxb_status_t css_blank_at_rule_end(lxb_css_parser_t *,
   return LXB_STATUS_OK;
 }
 
-static const lxb_css_syntax_cb_qualified_rule_t *
-css_blank_qualified_rule_begin(lxb_css_parser_t *,
-                               const lxb_css_syntax_token_t *, void *,
-                               void **) {
+static const lxb_css_syntax_cb_qualified_rule_t *css_blank_qualified_rule_begin(
+    lxb_css_parser_t *, const lxb_css_syntax_token_t *, void *, void **) {
   std::cout << "Qualified Rule Begin\n";
 
   return &lxb_css_blank_qualified_rule;
 }
 
-static bool css_blank_qualified_rule_prelude(lxb_css_parser_t *parser,
-                                             const lxb_css_syntax_token_t *token,
-                                             void *) {
+static bool
+css_blank_qualified_rule_prelude(lxb_css_parser_t *parser,
+                                 const lxb_css_syntax_token_t *token, void *) {
   std::cout << "Qualified Rule Prelude Begin\n";
 
   css_consule_tokens(parser, token);
@@ -277,19 +278,15 @@ static bool css_blank_qualified_rule_prelude(lxb_css_parser_t *parser,
   return lxb_css_parser_success(parser);
 }
 
-static lxb_status_t
-css_blank_qualified_rule_prelude_end(lxb_css_parser_t *,
-                                     const lxb_css_syntax_token_t *, void *,
-                                     bool) {
+static lxb_status_t css_blank_qualified_rule_prelude_end(
+    lxb_css_parser_t *, const lxb_css_syntax_token_t *, void *, bool) {
   std::cout << "Qualified Rule Prelude End\n";
 
   return LXB_STATUS_OK;
 }
 
-static const lxb_css_syntax_cb_block_t *
-css_blank_qualified_rule_block_begin(lxb_css_parser_t *,
-                                     const lxb_css_syntax_token_t *, void *,
-                                     void **) {
+static const lxb_css_syntax_cb_block_t *css_blank_qualified_rule_block_begin(
+    lxb_css_parser_t *, const lxb_css_syntax_token_t *, void *, void **) {
   std::cout << "Qualified Rule Block Begin\n";
 
   return &lxb_css_blank_block;
@@ -332,11 +329,10 @@ css_blank_declarations_begin(lxb_css_parser_t *, const lxb_css_syntax_token_t *,
   return &lxb_css_blank_declaration;
 }
 
-static lxb_css_parser_state_f
-css_blank_declaration_name(lxb_css_parser_t *, const lxb_css_syntax_token_t *token,
-                           void *, void **) {
+static lxb_css_parser_state_f css_blank_declaration_name(
+    lxb_css_parser_t *, const lxb_css_syntax_token_t *token, void *, void **) {
   std::cout << "Declaration Name\n\t";
-  (void) lxb_css_syntax_token_serialize(token, token_cb_f, nullptr);
+  (void)lxb_css_syntax_token_serialize(token, token_cb_f, nullptr);
   std::cout << '\n';
 
   return css_blank_declaration_value;
@@ -370,8 +366,7 @@ static lxb_status_t css_blank_declarations_end(lxb_css_parser_t *,
 }
 
 static bool css_blank_declarations_bad(lxb_css_parser_t *parser,
-                                       const lxb_css_syntax_token_t *,
-                                       void *) {
+                                       const lxb_css_syntax_token_t *, void *) {
   /* We won't be able to get in here, it's just a formality. */
   return lxb_css_parser_success(parser);
 }

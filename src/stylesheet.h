@@ -23,8 +23,8 @@ public:
   stylesheet &operator=(const stylesheet &) = delete;
 
   void parse(css_parser &parser, const string_view css) {
-    auto status = lxb_css_stylesheet_parse(m_sst, parser.get(), css.data(),
-                                           css.size());
+    auto status =
+        lxb_css_stylesheet_parse(m_sst, parser.get(), css.data(), css.size());
     if (status != LXB_STATUS_OK)
       throw exception(status);
   }

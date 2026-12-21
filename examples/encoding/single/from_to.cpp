@@ -32,13 +32,12 @@ int main(int argc, const char *argv[]) {
     if (size != sizeof(inbuf)) {
       if (std::feof(stdin)) {
         loop = false;
-      }
-      else {
+      } else {
         return EXIT_FAILURE;
       }
     }
 
-    const lxb_char_t *data = (const lxb_char_t *) inbuf;
+    const lxb_char_t *data = (const lxb_char_t *)inbuf;
     const lxb_char_t *end = data + size;
 
     while (data < end) {

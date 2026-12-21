@@ -56,14 +56,13 @@ int main(int argc, const char *argv[]) {
     if (read_size != sizeof(inbuf)) {
       if (std::feof(stdin)) {
         loop = false;
-      }
-      else {
+      } else {
         return EXIT_FAILURE;
       }
     }
 
     // Decode incoming data
-    data = (const lxb_char_t *) inbuf;
+    data = (const lxb_char_t *)inbuf;
     end = data + read_size;
 
     lxb_status_t status;
@@ -76,8 +75,7 @@ int main(int argc, const char *argv[]) {
         if (cp[i] >= 0x00A0) {
           /* Code point is Unicode */
           std::printf("\\u%04X", cp[i]);
-        }
-        else {
+        } else {
           /* Code point is ASCII */
           std::printf("\\x%02X", cp[i]);
         }
@@ -88,7 +86,7 @@ int main(int argc, const char *argv[]) {
   } while (loop);
 
   // No point checking status.
-  (void) decode.finish();
+  (void)decode.finish();
 
   /*
    * We need to check the out buffer after calling the finish function.
@@ -101,8 +99,7 @@ int main(int argc, const char *argv[]) {
     for (size_t i = 0; i < buf_length; i++) {
       if (cp[i] >= 0x00A0) {
         std::printf("\\u%04X", cp[i]);
-      }
-      else {
+      } else {
         std::printf("\\x%02X", cp[i]);
       }
     }

@@ -4,8 +4,7 @@
 
 namespace lexbor {
 
-class tag
-{
+class tag {
 public:
   tag(lxb_tag_id_t tag_id) : m_tag_id(tag_id) {}
   tag() = default;

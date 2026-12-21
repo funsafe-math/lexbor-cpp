@@ -13,7 +13,9 @@ public:
   explicit token(lxb_html_token_t *t) : m_token(t) {}
 
   lxb_tag_id_t tag_id() const { return m_token->tag_id; }
-  bool is_close() const { return (m_token->type & LXB_HTML_TOKEN_TYPE_CLOSE) != 0; }
+  bool is_close() const {
+    return (m_token->type & LXB_HTML_TOKEN_TYPE_CLOSE) != 0;
+  }
 
   // Raw text between '<' or '</' and the first attribute/'>'.
   string_view name() const {
@@ -22,7 +24,8 @@ public:
 
   // Decoded text content (only meaningful for LXB_TAG__TEXT tokens).
   string_view text() const {
-    return string_view(m_token->text_start, m_token->text_end - m_token->text_start);
+    return string_view(m_token->text_start,
+                       m_token->text_end - m_token->text_start);
   }
 
   struct attr_view {
@@ -38,15 +41,16 @@ public:
   const lxb_html_token_attr_t *first_attribute() const {
     return m_token->attr_first;
   }
-  static const lxb_html_token_attr_t *next_attribute(
-      const lxb_html_token_attr_t *attr) {
+  static const lxb_html_token_attr_t *
+  next_attribute(const lxb_html_token_attr_t *attr) {
     return attr->next;
   }
   static attr_view attr_view_of(const lxb_html_token_attr_t *attr) {
     attr_view v;
     v.name = string_view(attr->name_begin, attr->name_end - attr->name_begin);
     if (attr->value_begin != nullptr) {
-      v.value = string_view(attr->value_begin, attr->value_end - attr->value_begin);
+      v.value =
+          string_view(attr->value_begin, attr->value_end - attr->value_begin);
       v.value_begin = attr->value_begin - 1;
     }
     v.raw_value = attr->value;

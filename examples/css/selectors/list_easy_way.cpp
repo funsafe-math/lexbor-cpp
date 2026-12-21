@@ -23,15 +23,15 @@ int main() {
 
   // Selector list serialization.
   std::cout << "Result: ";
-  (void) list.serialize(callback, nullptr);
+  (void)list.serialize(callback, nullptr);
   std::cout << '\n';
 
   if (lxb_css_log_length(parser.log()) != 0) {
     std::cout << "Log:\n";
 
     static const lxb_char_t indent[] = "    ";
-    (void) lxb_css_log_serialize(parser.log(), callback, nullptr, indent,
-                                 sizeof(indent) - 1);
+    (void)lxb_css_log_serialize(parser.log(), callback, nullptr, indent,
+                                sizeof(indent) - 1);
     std::cout << '\n';
   }
 

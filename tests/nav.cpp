@@ -1,9 +1,13 @@
 #include "document.h"
 #include <cassert>
-#include <cstdio>
 #include <cctype>
+#include <cstdio>
 #include <string>
-static std::string lower(std::string s) { for (auto &c : s) c = char(std::tolower((unsigned char)c)); return s; }
+static std::string lower(std::string s) {
+  for (auto &c : s)
+    c = char(std::tolower((unsigned char)c));
+  return s;
+}
 static std::string sv(lexbor::string_view v) {
   return std::string(reinterpret_cast<const char *>(v.data()), v.size());
 }

@@ -2,8 +2,8 @@
 #include "base.h"
 #include "utils.h"
 #include <iostream>
-#include <lexbor/dom/interfaces/node.h>
 #include <lexbor/dom/interfaces/character_data.h>
+#include <lexbor/dom/interfaces/node.h>
 #include <lexbor/html/node.h>
 #include <string>
 #include <vector>
@@ -91,7 +91,8 @@ protected:
     if (get_ptr()->type == LXB_DOM_NODE_TYPE_TEXT) {
       const auto *cd =
           reinterpret_cast<const lxb_dom_character_data_t *>(get_ptr());
-      out.append(reinterpret_cast<const char *>(cd->data.data), cd->data.length);
+      out.append(reinterpret_cast<const char *>(cd->data.data),
+                 cd->data.length);
       return;
     }
     for (node c = first_child(); !c.is_null(); c = c.next_sibling())

@@ -1,0 +1,3 @@
+add_executable(hardened_tests hardened.cpp)
+target_link_libraries(hardened_tests lexbor_wrapper)
+add_test(NAME hardened_tests COMMAND hardened_tests)

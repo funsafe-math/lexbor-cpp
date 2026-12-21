@@ -54,3 +54,4 @@ target_link_libraries(lexbor_wrapper PUBLIC lexbor_static)
 
 include(CTest)
 add_subdirectory(examples)
+add_subdirectory(tests)

@@ -1,0 +1,41 @@
+name: Format
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  check:
+    name: clang-format check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-format
+        run: |
+          clang-format --version || { sudo apt-get update && sudo apt-get install -y clang-format; }
+      - name: Check formatting
+        run: |
+          git ls-files '*.h' '*.cpp' | xargs clang-format --dry-run --Werror
+
+  autofix:
+    name: Commit formatting fixes
+    needs: check
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - name: Install clang-format
+        run: |
+          clang-format --version || { sudo apt-get update && sudo apt-get install -y clang-format; }
+      - name: Format
+        run: git ls-files '*.h' '*.cpp' | xargs clang-format -i
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -am "style: clang-format" && git push

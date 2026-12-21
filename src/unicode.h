@@ -13,8 +13,9 @@ class idna {
 public:
   idna() {
     auto status = lxb_unicode_idna_init(&m_idna);
-    if (status != LXB_STATUS_OK)
+    if (status != LXB_STATUS_OK) {
       throw exception(status);
+    }
   }
   ~idna() { lxb_unicode_idna_destroy(&m_idna, false); }
 
@@ -42,8 +43,10 @@ public:
     if (m_uc == nullptr)
       throw std::runtime_error("Failed to create normalizer");
     auto status = lxb_unicode_normalizer_init(m_uc, form);
-    if (status != LXB_STATUS_OK)
+    if (status != LXB_STATUS_OK) {
+      lxb_unicode_normalizer_destroy(m_uc, true);
       throw exception(status);
+    }
   }
   ~normalizer() { lxb_unicode_normalizer_destroy(m_uc, true); }
 
@@ -57,8 +60,8 @@ public:
         cb, ctx, is_last);
   }
 
-  void set_form(lxb_unicode_form_t form) {
-    lxb_unicode_normalization_form_set(m_uc, form);
+  [[nodiscard]] lxb_status_t set_form(lxb_unicode_form_t form) {
+    return lxb_unicode_normalization_form_set(m_uc, form);
   }
 };
 

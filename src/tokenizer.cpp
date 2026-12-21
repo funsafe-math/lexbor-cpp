@@ -21,6 +21,7 @@ tokenizer::tokenizer() {
   }
   auto status = lxb_html_tokenizer_init(m_tkz);
   if (status != LXB_STATUS_OK) {
+    lxb_html_tokenizer_destroy(m_tkz);
     throw exception(status);
   }
 }

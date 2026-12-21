@@ -20,10 +20,6 @@ int main() {
   std::cout << "Parse: " << slctrs << '\n';
 
   auto list = lexbor::css_selectors_parse(parser, slctrs);
-  if (parser.status() != LXB_STATUS_OK) {
-    std::cout << "Something went wrong\n";
-    return EXIT_FAILURE;
-  }
 
   // Selector list serialization.
   std::cout << "Result: ";

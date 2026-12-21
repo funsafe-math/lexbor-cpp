@@ -40,16 +40,19 @@ int main() {
   do {
     std::cout << i + 1 << ") " << slctrs[i] << " -- ";
 
-    lists[i] = lexbor::css_selectors_parse(parser, slctrs[i]);
-
-    if (parser.status() != LXB_STATUS_OK) {
+    try {
+      lists[i] = lexbor::css_selectors_parse(parser, slctrs[i]);
+    } catch (const lexbor::exception &) {
       std::cout << "failed\n";
 
       static const lxb_char_t indent[] = "    ";
       (void)lxb_css_log_serialize(parser.log(), callback, nullptr, indent,
                                   sizeof(indent) - 1);
       std::cout << '\n';
-    } else if (lxb_css_log_length(parser.log()) != 0) {
+      continue;
+    }
+
+    if (lxb_css_log_length(parser.log()) != 0) {
       std::cout << "warning\n";
 
       static const lxb_char_t indent[] = "    ";

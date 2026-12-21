@@ -43,9 +43,6 @@ int main() {
 
   // Parse and get the list.
   auto list = lexbor::css_selectors_parse(parser, slctrs);
-  if (parser.status() != LXB_STATUS_OK) {
-    return EXIT_FAILURE;
-  }
 
   // Selector list serialization.
   std::cout << "Selectors: ";

@@ -91,7 +91,7 @@ tags_hash document::document_tags() {
   return tags_hash(lxb_html_document_tags(get_ptr()));
 }
 
-lexbor::body_element document::body_element() {
+lexbor::body_element document::body() {
   return lexbor::body_element(lxb_html_document_body_element(get_ptr()));
 }
 

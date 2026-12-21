@@ -19,7 +19,7 @@ public:
   document parse(const string_view html);
 
   document parse_chunk_begin();
-  void parse_chunk(const string_view chunk);
+  void parse_chunk_process(const string_view chunk);
   void parse_chunk_end();
 };
 

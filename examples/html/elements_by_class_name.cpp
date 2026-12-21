@@ -17,7 +17,7 @@ int main() {
 
   lexbor::collection collection(document);
 
-  document.body_element().elements_by_class_name(collection, "best");
+  document.body().elements_by_class_name(collection, "best");
 
   std::cout << "HTML:";
   std::cout << html;
@@ -25,7 +25,7 @@ int main() {
   std::cout << "Elements found:";
 
   for (auto e : collection) {
-    e.serialize();
+    e.serialize_pretty_to_stdout();
   }
 
   return 0;

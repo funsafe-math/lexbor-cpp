@@ -38,7 +38,7 @@ int main(int argc, const char *argv[]) {
   }
 
   // Determine encoding from first argument from command line
-  auto *encoding = lexbor::encoding_data_by_name(argv[1]);
+  auto *encoding = lexbor::encoding_data_by_pre_name(argv[1]);
   if (encoding == nullptr) {
     usage();
     return EXIT_FAILURE;

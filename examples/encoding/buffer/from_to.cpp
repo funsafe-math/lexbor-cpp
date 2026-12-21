@@ -46,14 +46,14 @@ int main(int argc, const char *argv[]) {
   }
 
   // Get encoding data for 'from'
-  auto *from = lexbor::encoding_data_by_name(argv[1]);
+  auto *from = lexbor::encoding_data_by_pre_name(argv[1]);
   if (from == nullptr) {
     usage();
     return EXIT_FAILURE;
   }
 
   // Get encoding data for 'to'
-  auto *to = lexbor::encoding_data_by_name(argv[2]);
+  auto *to = lexbor::encoding_data_by_pre_name(argv[2]);
   if (to == nullptr) {
     usage();
     return EXIT_FAILURE;

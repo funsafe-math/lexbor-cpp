@@ -29,7 +29,7 @@ int main() {
   //  PRINT("HTML Tree: ");
   std::cout << "HTML Tree:";
   //  serialize(lxb_dom_interface_node(document));
-  document.serialize();
+  document.serialize_pretty_to_stdout();
 
   std::cout << '\n';
   /* Get title */
@@ -88,7 +88,7 @@ int main() {
   //  PRINT("\nHTML Tree after change title: ");
   //  serialize(lxb_dom_interface_node(document));
   std::cout << "\nHTML Tree after change title: " << '\n';
-  document.serialize();
+  document.serialize_pretty_to_stdout();
 
   /* Destroy document */
   //  lxb_html_document_destroy(document);

@@ -13,7 +13,7 @@ int main() {
 
   lexbor::collection collection(document, 128);
 
-  document.body_element().elements_by_tag_name(collection, "div");
+  document.body().elements_by_tag_name(collection, "div");
 
   std::cout << "HTML:";
   std::cout << html;
@@ -22,7 +22,7 @@ int main() {
 
   lexbor::collection copy(std::move(collection));
   for (auto e : copy) {
-    e.serialize();
+    e.serialize_pretty_to_stdout();
   }
 
   return 0;

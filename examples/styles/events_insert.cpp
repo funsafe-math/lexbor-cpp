@@ -31,7 +31,7 @@ int main() {
   document.parse(html);
 
   std::cout << "HTML:\n";
-  document.serialize();
+  document.serialize_pretty_to_stdout();
 
   // Create CSS parser.
   lexbor::css_parser parser;
@@ -47,7 +47,7 @@ int main() {
 
   // Find HTML nodes by CSS selectors.
   lexbor::collection collection(document, 16);
-  document.body_element().elements_by_class_name(collection, "father");
+  document.body().elements_by_class_name(collection, "father");
 
   auto div = collection.at(0);
 
@@ -67,10 +67,10 @@ int main() {
 
   // Let's see what we got in the end.
   std::cout << "\n\nNew element:\n";
-  np.serialize();
+  np.serialize_pretty_to_stdout();
 
   std::cout << "\n\nHTML after insert new element:\n";
-  document.serialize();
+  document.serialize_pretty_to_stdout();
 
   std::cout << "\n\nStyles of new element after insert to tree:\n";
   if (lexbor::element_style_serialize(np, callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;

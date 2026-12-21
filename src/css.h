@@ -83,25 +83,25 @@ public:
 };
 
 // View over a parsed selector list. Memory owned elsewhere (parser/memory).
-class selector_list {
+class css_selector_list {
   lxb_css_selector_list_t *m_list = nullptr;
 
 public:
-  selector_list() = default;
-  explicit selector_list(lxb_css_selector_list_t *list) : m_list(list) {}
+  css_selector_list() = default;
+  explicit css_selector_list(lxb_css_selector_list_t *list) : m_list(list) {}
   // Non-owning view: the bound css_selectors cache owns the memory.
-  selector_list(selector_list &&other) noexcept : m_list(other.m_list) {
+  css_selector_list(css_selector_list &&other) noexcept : m_list(other.m_list) {
     other.m_list = nullptr;
   }
-  selector_list &operator=(selector_list &&other) noexcept {
+  css_selector_list &operator=(css_selector_list &&other) noexcept {
     if (this != &other) {
       m_list = other.m_list;
       other.m_list = nullptr;
     }
     return *this;
   }
-  selector_list(const selector_list &) = delete;
-  selector_list &operator=(const selector_list &) = delete;
+  css_selector_list(const css_selector_list &) = delete;
+  css_selector_list &operator=(const css_selector_list &) = delete;
 
   // Null list is the failure state: check ok() or call assert_ok().
   bool ok() const { return m_list != nullptr; }
@@ -123,7 +123,7 @@ public:
 };
 
 // Parse selectors; returns null list on failure (check parser.status()).
-selector_list css_selectors_parse(css_parser &parser, const string_view data);
+css_selector_list css_selectors_parse(css_parser &parser, const string_view data);
 
 inline void css_parser::selectors_set(css_selectors &sel) {
   lxb_css_parser_selectors_set(m_parser, sel.get());

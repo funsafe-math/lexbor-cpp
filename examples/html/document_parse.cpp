@@ -32,7 +32,7 @@ int main() {
   // PRINT("\nHTML Tree:");
   //        serialize(lxb_dom_interface_node(document));
   std::cout << "HTML Tree:";
-  document.serialize(); // node is parent of document class
+  document.serialize_pretty_to_stdout(); // node is parent of document class
 
   // /* Destroy document */
   // lxb_html_document_destroy(document);

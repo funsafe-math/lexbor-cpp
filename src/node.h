@@ -11,7 +11,7 @@ class document;
 class node : public base {
 public:
   node(lxb_dom_node_t *n);
-  void serialize() const;
+  void serialize_pretty_to_stdout() const;
 
   static node interface_create(document &doc);
   node interface_destroy();

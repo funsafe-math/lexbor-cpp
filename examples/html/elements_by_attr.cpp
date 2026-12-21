@@ -15,7 +15,7 @@
 
 static void print_collection_elements(lexbor::collection &collection) {
   for (size_t i = 0; i < collection.length(); i++) {
-    collection.at(i).serialize();
+    collection.at(i).serialize_pretty_to_stdout();
   }
   collection.clean();
 }
@@ -39,7 +39,7 @@ int main() {
   lexbor::document document(html);
 
   //  body = lxb_dom_interface_element(document->body);
-  auto body = document.body_element();
+  auto body = document.body();
 
   //  collection = lxb_dom_collection_make(&document->dom_document, 128);
   //  if (collection == NULL) {

@@ -13,11 +13,11 @@ int main() {
   auto document = parser.parse_chunk_begin();
 
   for (auto chunk : html) {
-    parser.parse_chunk(chunk);
+    parser.parse_chunk_process(chunk);
   }
   parser.parse_chunk_end();
 
-  document.serialize();
+  document.serialize_pretty_to_stdout();
   std::cout << '\n';
 
   return 0;

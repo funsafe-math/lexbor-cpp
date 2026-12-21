@@ -78,7 +78,7 @@ int main() {
 
   // Find HTML nodes by CSS selectors.
   lexbor::collection collection(document, 16);
-  document.body_element().elements_by_class_name(collection, "father");
+  document.body().elements_by_class_name(collection, "father");
 
   auto div = collection.at(0);
 

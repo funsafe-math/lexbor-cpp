@@ -8,9 +8,9 @@ int main() {
   auto doc_two = parser.parse("<div><p>Second</div>");
 
   std::cout << "First Document:\n";
-  doc_one.serialize();
+  doc_one.serialize_pretty_to_stdout();
   std::cout << "\nSecond Document:\n";
-  doc_two.serialize();
+  doc_two.serialize_pretty_to_stdout();
 
   return 0;
 }

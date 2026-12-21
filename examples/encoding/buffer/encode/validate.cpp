@@ -18,7 +18,7 @@ int main() {
       cps_ref + (sizeof(cps) / sizeof(lxb_codepoint_t));
 
   // Initialization
-  auto *encoding = lexbor::encoding_data(lexbor::encoding::utf_8);
+  auto *encoding = lexbor::encoding_data(lexbor::encoding_id::utf_8);
 
   encode.init(encoding, buffer.data(), buffer.size());
 

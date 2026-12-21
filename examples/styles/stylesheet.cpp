@@ -37,7 +37,7 @@ int main() {
 
   // Get <div ...>.
   lexbor::collection collection(doc, 16);
-  doc.body_element().elements_by_tag_name(collection, "div");
+  doc.body().elements_by_tag_name(collection, "div");
 
   auto div = collection.at(0);
 

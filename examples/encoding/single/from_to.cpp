@@ -9,8 +9,8 @@ int main(int argc, const char *argv[]) {
     return EXIT_SUCCESS;
   }
 
-  auto *from = lexbor::encoding_data_by_name(argv[1]);
-  auto *to = lexbor::encoding_data_by_name(argv[2]);
+  auto *from = lexbor::encoding_data_by_pre_name(argv[1]);
+  auto *to = lexbor::encoding_data_by_pre_name(argv[2]);
   if (from == nullptr || to == nullptr) {
     return EXIT_FAILURE;
   }

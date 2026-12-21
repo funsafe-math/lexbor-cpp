@@ -34,7 +34,7 @@ int main() {
   std::cout << "Parse selectors:\n";
 
   constexpr size_t count = sizeof(slctrs) / sizeof(const char *) - 1;
-  lexbor::selector_list lists[count];
+  lexbor::css_selector_list lists[count];
 
   size_t i = 0;
   do {

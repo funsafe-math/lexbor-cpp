@@ -6,7 +6,7 @@
 
 namespace lexbor {
 
-enum class encoding : unsigned char {
+enum class encoding_id : unsigned char {
   default_ = LXB_ENCODING_DEFAULT,
   auto_ = LXB_ENCODING_AUTO,
   undefined = LXB_ENCODING_UNDEFINED,
@@ -54,7 +54,7 @@ enum class encoding : unsigned char {
 
 // C++ enum overload: same values, IDE-completable.
 inline const lxb_encoding_data_t *
-encoding_data(encoding e) {
+encoding_data(encoding_id e) {
   return lxb_encoding_data(static_cast<lxb_encoding_t>(e));
 }
 
@@ -63,7 +63,7 @@ inline const lxb_encoding_data_t *encoding_data(lxb_encoding_t id) {
 }
 
 inline const lxb_encoding_data_t *
-encoding_data_by_name(const string_view name) {
+encoding_data_by_pre_name(const string_view name) {
   return lxb_encoding_data_by_pre_name(
       reinterpret_cast<const lxb_char_t *>(name.data()), name.size());
 }

@@ -35,7 +35,7 @@ public:
   void title_set(const string_view new_title);
 
   tags_hash document_tags();
-  lexbor::body_element body_element(void);
+  lexbor::body_element body(void);
 
   element create_element(const string_view local_name,
                          void *reserved_for_opt = nullptr);

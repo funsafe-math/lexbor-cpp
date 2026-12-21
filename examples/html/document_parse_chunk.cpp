@@ -50,7 +50,7 @@ int main() {
   /* Print Result */
   //  PRINT("\nHTML Tree:");
   //  serialize(lxb_dom_interface_node(document));
-  document.serialize();
+  document.serialize_pretty_to_stdout();
 
   /* Destroy document */
   //  lxb_html_document_destroy(document);

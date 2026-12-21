@@ -13,7 +13,7 @@ node::node(lxb_dom_node_t *n) {
   get_ptr() = n;
 }
 
-void node::serialize() const {
+void node::serialize_pretty_to_stdout() const {
   lxb_status_t status;
   auto callback = [](const lxb_char_t *data, size_t len, void *) {
     printf("%.*s", (int)len, (const char *)data);

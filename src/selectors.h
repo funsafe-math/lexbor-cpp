@@ -5,8 +5,7 @@
 
 namespace lexbor {
 
-using selectors_cb_f = lxb_status_t (*)(lxb_dom_node_t *,
-                                        lxb_css_selector_specificity_t, void *);
+using selectors_cb_f = lxb_selectors_cb_f;
 
 // Wrapper around lxb_selectors_t.
 class selectors {

@@ -1,9 +1,10 @@
 #include "codec.h"
+#include <array>
 #include <cstdio>
 #include <cstring>
 
 int main() {
-  lxb_codepoint_t cp[32];
+  std::array<lxb_codepoint_t, 32> cp;
   lexbor::decoder decode;
   static const lxb_codepoint_t rep = LXB_ENCODING_REPLACEMENT_CODEPOINT;
 
@@ -14,7 +15,7 @@ int main() {
   // Initialization
   auto *encoding = lexbor::encoding_data(lexbor::encoding::utf_8);
 
-  decode.init(encoding, cp, sizeof(cp) / sizeof(lxb_codepoint_t));
+  decode.init(encoding, cp.data(), cp.size() / sizeof(lxb_codepoint_t));
 
   decode.replace_set(&rep, 1);
 

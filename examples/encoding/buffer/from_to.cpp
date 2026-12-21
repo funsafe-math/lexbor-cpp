@@ -1,4 +1,5 @@
 #include "codec.h"
+#include <array>
 #include <cstdio>
 #include <cstring>
 
@@ -22,17 +23,17 @@ static void usage() {
 
 int main(int argc, const char *argv[]) {
   // Encode
-  lxb_char_t outbuf[4096];
+  std::array<lxb_char_t, 4096> outbuf;
   lexbor::encoder encode;
 
   // Decode
-  lxb_codepoint_t cp[4096];
+  std::array<lxb_codepoint_t, 4096> cp;
   const lxb_codepoint_t *cp_ref, *cp_end;
   lexbor::decoder decode;
   static const lxb_codepoint_t rep = LXB_ENCODING_REPLACEMENT_CODEPOINT;
 
   // Incoming from stdin
-  char inbuf[4096];
+  std::array<char, 4096> inbuf;
   const lxb_char_t *data, *end;
 
   bool loop = true;
@@ -59,12 +60,12 @@ int main(int argc, const char *argv[]) {
   }
 
   // Initialization decode
-  decode.init(from, cp, sizeof(cp) / sizeof(lxb_codepoint_t));
+  decode.init(from, cp.data(), cp.size() / sizeof(lxb_codepoint_t));
 
   decode.replace_set(&rep, 1);
 
   // Initialization encode
-  encode.init(to, outbuf, sizeof(outbuf));
+  encode.init(to, outbuf.data(), outbuf.size());
 
   if (to->encoding == LXB_ENCODING_UTF_8) {
     encode.replace_set(LXB_ENCODING_REPLACEMENT_BYTES,
@@ -75,8 +76,8 @@ int main(int argc, const char *argv[]) {
 
   do {
     // Read standard input
-    size = std::fread(inbuf, 1, sizeof(inbuf), stdin);
-    if (size != sizeof(inbuf)) {
+    size = std::fread(inbuf.data(), 1, inbuf.size(), stdin);
+    if (size != inbuf.size()) {
       if (std::feof(stdin)) {
         loop = false;
       } else {
@@ -85,14 +86,14 @@ int main(int argc, const char *argv[]) {
     }
 
     // Decode incoming data
-    data = (const lxb_char_t *)inbuf;
+    data = reinterpret_cast<const lxb_char_t *>(inbuf.data());
     end = data + size;
 
     do {
       decode_status = decode.decode(&data, end);
 
-      cp_ref = cp;
-      cp_end = cp + decode.buf_used();
+      cp_ref = cp.data();
+      cp_end = cp.data() + decode.buf_used();
 
       do {
         encode_status = encode.encode(&cp_ref, cp_end);
@@ -104,7 +105,7 @@ int main(int argc, const char *argv[]) {
         size = encode.buf_used();
 
         // The printf function cannot print \x00, it can be in UTF-16
-        if (std::fwrite(outbuf, 1, size, stdout) != size) {
+        if (std::fwrite(outbuf.data(), 1, size, stdout) != size) {
           return EXIT_FAILURE;
         }
 
@@ -126,13 +127,13 @@ int main(int argc, const char *argv[]) {
   (void)decode.finish();
 
   if (decode.buf_used()) {
-    cp_ref = cp;
-    cp_end = cp + decode.buf_used();
+    cp_ref = cp.data();
+    cp_end = cp.data() + decode.buf_used();
 
     (void)encode.encode(&cp_ref, cp_end);
     size = encode.buf_used();
 
-    if (std::fwrite(outbuf, 1, size, stdout) != size) {
+    if (std::fwrite(outbuf.data(), 1, size, stdout) != size) {
       return EXIT_FAILURE;
     }
   }
@@ -145,7 +146,7 @@ int main(int argc, const char *argv[]) {
   size = encode.buf_used();
 
   if (size != 0) {
-    if (std::fwrite(outbuf, 1, size, stdout) != size) {
+    if (std::fwrite(outbuf.data(), 1, size, stdout) != size) {
       return EXIT_FAILURE;
     }
   }

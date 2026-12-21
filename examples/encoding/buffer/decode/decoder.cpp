@@ -1,4 +1,5 @@
 #include "codec.h"
+#include <array>
 #include <cstdio>
 #include <cstring>
 
@@ -21,12 +22,12 @@ static void usage() {
 }
 
 int main(int argc, const char *argv[]) {
-  lxb_codepoint_t cp[4096];
+  std::array<lxb_codepoint_t, 4096> cp;
   lexbor::decoder decode;
   static const lxb_codepoint_t rep = LXB_ENCODING_REPLACEMENT_CODEPOINT;
 
   // Prepare buffer
-  char inbuf[4096];
+  std::array<char, 4096> inbuf;
   const lxb_char_t *data;
   const lxb_char_t *end;
 
@@ -45,15 +46,15 @@ int main(int argc, const char *argv[]) {
   }
 
   // Initialization
-  decode.init(encoding, cp, sizeof(cp) / sizeof(lxb_codepoint_t));
+  decode.init(encoding, cp.data(), cp.size() / sizeof(lxb_codepoint_t));
 
   decode.replace_set(&rep, 1);
 
   // Decode
   do {
     // Read standard input
-    auto read_size = std::fread(inbuf, 1, sizeof(inbuf), stdin);
-    if (read_size != sizeof(inbuf)) {
+    auto read_size = std::fread(inbuf.data(), 1, inbuf.size(), stdin);
+    if (read_size != inbuf.size()) {
       if (std::feof(stdin)) {
         loop = false;
       } else {
@@ -62,7 +63,7 @@ int main(int argc, const char *argv[]) {
     }
 
     // Decode incoming data
-    data = (const lxb_char_t *)inbuf;
+    data = reinterpret_cast<const lxb_char_t *>(inbuf.data());
     end = data + read_size;
 
     lxb_status_t status;

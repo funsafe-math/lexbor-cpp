@@ -1,13 +1,14 @@
 #include "codec.h"
+#include <array>
 #include <cstdio>
 
 int main() {
   lexbor::encoder encode;
 
   // Prepare buffer
-  lxb_char_t buffer[1024];
-  lxb_char_t *data = buffer;
-  const lxb_char_t *end = data + sizeof(buffer);
+  std::array<lxb_char_t, 1024> buffer;
+  lxb_char_t *data = buffer.data();
+  const lxb_char_t *end = data + buffer.size();
 
   // Unicode code points for encoding
   lxb_codepoint_t cps[] = {0x041F, 0x0440, 0x0438, 0x0432, 0x0435,
@@ -35,7 +36,7 @@ int main() {
   // Terminate string
   *data = 0x00;
 
-  std::printf("\nResult: %s\n", (char *)buffer);
+  std::printf("\nResult: %s\n", reinterpret_cast<char *>(buffer.data()));
 
   return EXIT_SUCCESS;
 }

@@ -1,4 +1,5 @@
 #include "codec.h"
+#include <array>
 #include <cstdio>
 #include <cstring>
 
@@ -116,10 +117,10 @@ int main(int argc, const char *argv[]) {
   lexbor::encoder encode;
 
   // Prepare buffer
-  lxb_char_t outbuf[4096];
+  std::array<lxb_char_t, 4096> outbuf;
 
   // Incoming from stdin
-  char inbuf[4096];
+  std::array<char, 4096> inbuf;
 
   bool loop = true;
 
@@ -135,12 +136,12 @@ int main(int argc, const char *argv[]) {
   }
 
   // Initialization
-  encode.init(encoding, outbuf, sizeof(outbuf));
+  encode.init(encoding, outbuf.data(), outbuf.size());
 
   do {
     // Read standard input
-    auto size = std::fread(inbuf, 1, sizeof(inbuf), stdin);
-    if (size != sizeof(inbuf)) {
+    auto size = std::fread(inbuf.data(), 1, inbuf.size(), stdin);
+    if (size != inbuf.size()) {
       if (std::feof(stdin)) {
         loop = false;
       } else {
@@ -148,7 +149,7 @@ int main(int argc, const char *argv[]) {
       }
     }
 
-    const lxb_char_t *data = (const lxb_char_t *)inbuf;
+    const lxb_char_t *data = reinterpret_cast<const lxb_char_t *>(inbuf.data());
     const lxb_char_t *end = data + size;
 
     // Decode escaped code points and encode them.
@@ -167,7 +168,7 @@ int main(int argc, const char *argv[]) {
         (void)encode.encode(&cps, cps_end);
         auto used = encode.buf_used();
         if (used != 0) {
-          std::fwrite(outbuf, 1, used, stdout);
+          std::fwrite(outbuf.data(), 1, used, stdout);
           encode.buf_used_set(0);
         }
         break;
@@ -178,7 +179,7 @@ int main(int argc, const char *argv[]) {
         (void)encode.encode(&cps, cps_end);
         auto used = encode.buf_used();
         if (used != 0) {
-          std::fwrite(outbuf, 1, used, stdout);
+          std::fwrite(outbuf.data(), 1, used, stdout);
           encode.buf_used_set(0);
         }
       }
@@ -188,7 +189,7 @@ int main(int argc, const char *argv[]) {
   (void)encode.finish();
   auto used = encode.buf_used();
   if (used != 0) {
-    std::fwrite(outbuf, 1, used, stdout);
+    std::fwrite(outbuf.data(), 1, used, stdout);
   }
 
   return EXIT_SUCCESS;

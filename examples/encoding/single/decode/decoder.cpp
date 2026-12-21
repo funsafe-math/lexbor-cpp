@@ -1,4 +1,5 @@
 #include "codec.h"
+#include <array>
 #include <cstdio>
 #include <cstring>
 
@@ -25,7 +26,7 @@ int main(int argc, const char *argv[]) {
   lxb_codepoint_t cp = 0x0000;
 
   // Prepare buffer
-  char inbuf[4096];
+  std::array<char, 4096> inbuf;
   const lxb_char_t *data;
   const lxb_char_t *end;
 
@@ -47,8 +48,8 @@ int main(int argc, const char *argv[]) {
 
   do {
     // Read standard input
-    auto read_size = std::fread(inbuf, 1, sizeof(inbuf), stdin);
-    if (read_size != sizeof(inbuf)) {
+    auto read_size = std::fread(inbuf.data(), 1, inbuf.size(), stdin);
+    if (read_size != inbuf.size()) {
       if (std::feof(stdin)) {
         loop = false;
       } else {
@@ -57,7 +58,7 @@ int main(int argc, const char *argv[]) {
     }
 
     // Decode incoming data
-    data = (const lxb_char_t *)inbuf;
+    data = reinterpret_cast<const lxb_char_t *>(inbuf.data());
     end = data + read_size;
 
     while (data < end) {

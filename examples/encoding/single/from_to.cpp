@@ -1,4 +1,5 @@
 #include "codec.h"
+#include <array>
 #include <cstdio>
 #include <cstring>
 
@@ -15,21 +16,21 @@ int main(int argc, const char *argv[]) {
   }
 
   // Decode single code points from stdin, encode them single to stdout.
-  char inbuf[4096];
+  std::array<char, 4096> inbuf;
   lexbor::decoder decode;
   lexbor::encoder encode;
 
   decode.init_single(from);
   encode.init_single(to);
 
-  lxb_char_t outbuf[256];
-  lxb_char_t *out = outbuf;
-  const lxb_char_t *out_end = outbuf + sizeof(outbuf);
+  std::array<lxb_char_t, 256> outbuf;
+  lxb_char_t *out = outbuf.data();
+  const lxb_char_t *out_end = outbuf.data() + outbuf.size();
 
   bool loop = true;
   do {
-    auto size = std::fread(inbuf, 1, sizeof(inbuf), stdin);
-    if (size != sizeof(inbuf)) {
+    auto size = std::fread(inbuf.data(), 1, inbuf.size(), stdin);
+    if (size != inbuf.size()) {
       if (std::feof(stdin)) {
         loop = false;
       } else {
@@ -37,7 +38,7 @@ int main(int argc, const char *argv[]) {
       }
     }
 
-    const lxb_char_t *data = (const lxb_char_t *)inbuf;
+    const lxb_char_t *data = reinterpret_cast<const lxb_char_t *>(inbuf.data());
     const lxb_char_t *end = data + size;
 
     while (data < end) {
@@ -46,10 +47,10 @@ int main(int argc, const char *argv[]) {
         continue;
       }
 
-      out = outbuf;
+      out = outbuf.data();
       auto len = encode.encode_single(cp, &out, out_end);
       if (len > 0) {
-        std::fwrite(outbuf, 1, len, stdout);
+        std::fwrite(outbuf.data(), 1, len, stdout);
       }
     }
   } while (loop);

@@ -1,8 +1,8 @@
 // Exercises wrapper paths the example suite never reaches: default-constructed
 // document, node destruction APIs, attribute mutation helpers.
+#include "attribute.h"
 #include "document.h"
 #include "element.h"
-#include "attribute.h"
 #include "node.h"
 #include <cassert>
 #include <cstdio>
@@ -17,7 +17,7 @@ int main() {
   auto attr = child.set_attribute("data-x", "1");
   attr.set_existing_value("2");
   assert(child.get_attribute("data-x") ==
-             lexbor::string_view(reinterpret_cast<const lxb_char_t *>("2"), 1));
+         lexbor::string_view(reinterpret_cast<const lxb_char_t *>("2"), 1));
   attr.interface_destroy();
 
   child.destroy();

@@ -3,3 +3,4 @@ CMakeLists.txt.*
 build*
 
 compile_commands.json
+findings/

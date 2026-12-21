@@ -15,7 +15,7 @@ public:
     if (status != LXB_STATUS_OK)
       throw exception(status);
   }
-  ~url_parser() { lxb_url_parser_destroy(&m_parser, false); }
+  ~url_parser() { lxb_url_parser_destroy(&m_parser, true); }
 
   url_parser(const url_parser &) = delete;
   url_parser &operator=(const url_parser &) = delete;

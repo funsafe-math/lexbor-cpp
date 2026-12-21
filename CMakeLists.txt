@@ -55,3 +55,7 @@ target_link_libraries(lexbor_wrapper PUBLIC lexbor_static)
 include(CTest)
 add_subdirectory(examples)
 add_subdirectory(tests)
+
+# ASan/UBSan torture harness (tools/torture.cpp); run manually, not via ctest.
+add_executable(torture tools/torture.cpp)
+target_link_libraries(torture lexbor_wrapper)

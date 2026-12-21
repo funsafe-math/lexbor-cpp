@@ -124,13 +124,13 @@ int main(int argc, const char *argv[]) {
    * If there was not enough data to create the code point,
    * then the replacement character will put to the buffer.
    */
-  (void)decode.finish();
+  if (decode.finish() != LXB_STATUS_OK) return EXIT_FAILURE;
 
   if (decode.buf_used()) {
     cp_ref = cp.data();
     cp_end = cp.data() + decode.buf_used();
 
-    (void)encode.encode(&cp_ref, cp_end);
+    if (encode.encode(&cp_ref, cp_end) != LXB_STATUS_OK) return EXIT_FAILURE;
     size = encode.buf_used();
 
     if (std::fwrite(outbuf.data(), 1, size, stdout) != size) {
@@ -142,7 +142,7 @@ int main(int argc, const char *argv[]) {
    * Second: finish encoding.
    * The truth is that this is only necessary for one encoding: iso-2022-jp.
    */
-  (void)encode.finish();
+  if (encode.finish() != LXB_STATUS_OK) return EXIT_FAILURE;
   size = encode.buf_used();
 
   if (size != 0) {

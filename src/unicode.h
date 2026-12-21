@@ -23,7 +23,7 @@ public:
   idna(const idna &) = delete;
   idna &operator=(const idna &) = delete;
 
-  lxb_status_t to_ascii(
+  [[nodiscard]] lxb_status_t to_ascii(
       const string_view data, lexbor_serialize_cb_f cb, void *ctx,
       lxb_unicode_idna_flag_t flags = static_cast<lxb_unicode_idna_flag_t>(0)) {
     return lxb_unicode_idna_to_ascii(
@@ -50,7 +50,7 @@ public:
   normalizer(const normalizer &) = delete;
   normalizer &operator=(const normalizer &) = delete;
 
-  lxb_status_t normalize(const string_view data, lexbor_serialize_cb_f cb,
+  [[nodiscard]] lxb_status_t normalize(const string_view data, lexbor_serialize_cb_f cb,
                          void *ctx, bool is_last = true) {
     return lxb_unicode_normalize(
         m_uc, reinterpret_cast<const lxb_char_t *>(data.data()), data.size(),

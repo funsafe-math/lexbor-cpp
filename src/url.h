@@ -57,32 +57,32 @@ public:
   url &operator=(const url &) = delete;
   url(url &&other) noexcept : m_url(other.m_url) { other.m_url = nullptr; }
 
-  lxb_status_t serialize(lexbor_serialize_cb_f cb, void *ctx,
+  [[nodiscard]] lxb_status_t serialize(lexbor_serialize_cb_f cb, void *ctx,
                          bool unicode = false) const {
     return lxb_url_serialize(m_url, cb, ctx, unicode);
   }
-  lxb_status_t scheme(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t scheme(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_scheme(m_url, cb, ctx);
   }
-  lxb_status_t username(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t username(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_username(m_url, cb, ctx);
   }
-  lxb_status_t password(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t password(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_password(m_url, cb, ctx);
   }
-  lxb_status_t port(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t port(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_port(m_url, cb, ctx);
   }
-  lxb_status_t query(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t query(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_query(m_url, cb, ctx);
   }
-  lxb_status_t fragment(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t fragment(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_fragment(m_url, cb, ctx);
   }
-  lxb_status_t host(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t host(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_host(lxb_url_host(m_url), cb, ctx);
   }
-  lxb_status_t path(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t path(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_url_serialize_path(lxb_url_path(m_url), cb, ctx);
   }
 };

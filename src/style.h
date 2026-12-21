@@ -30,7 +30,7 @@ inline const lxb_css_rule_declaration_t *element_style_by_id(element &el,
   return lxb_html_element_style_by_id(el, id);
 }
 
-inline lxb_status_t
+[[nodiscard]] inline lxb_status_t
 element_style_serialize(element &el, lexbor_serialize_cb_f cb, void *ctx) {
   return lxb_html_element_style_serialize(el, LXB_DOM_ELEMENT_STYLE_OPT_UNDEF,
                                           cb, ctx);

@@ -23,7 +23,7 @@ int main() {
 
   // Selector list serialization.
   std::cout << "Result: ";
-  (void)list.serialize(callback, nullptr);
+  if (list.serialize(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   if (lxb_css_log_length(parser.log()) != 0) {

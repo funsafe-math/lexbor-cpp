@@ -24,7 +24,7 @@ int main() {
               (const char *)data);
 
   // Decode
-  (void)decode.decode(&data, end);
+  if (decode.decode(&data, end) != LXB_STATUS_OK) return EXIT_FAILURE;
 
   // Print result
   auto buf_length = decode.buf_used();

@@ -87,10 +87,10 @@ public:
   lxb_css_selector_list_t *get() const { return m_list; }
   operator lxb_css_selector_list_t *() const { return m_list; }
 
-  lxb_status_t serialize(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t serialize(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_css_selector_serialize_list(m_list, cb, ctx);
   }
-  lxb_status_t serialize_chain(lexbor_serialize_cb_f cb, void *ctx) const {
+  [[nodiscard]] lxb_status_t serialize_chain(lexbor_serialize_cb_f cb, void *ctx) const {
     return lxb_css_selector_serialize_list_chain(m_list, cb, ctx);
   }
 

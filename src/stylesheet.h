@@ -40,12 +40,12 @@ inline void stylesheet_attach(document &doc, stylesheet &sst) {
     throw exception(status);
 }
 
-inline lxb_status_t css_rule_serialize(const lxb_css_rule_t *rule,
+[[nodiscard]] inline lxb_status_t css_rule_serialize(const lxb_css_rule_t *rule,
                                        lexbor_serialize_cb_f cb, void *ctx) {
   return lxb_css_rule_serialize(rule, cb, ctx);
 }
 
-inline lxb_status_t
+[[nodiscard]] inline lxb_status_t
 css_rule_declaration_serialize(const lxb_css_rule_declaration_t *declr,
                                lexbor_serialize_cb_f cb, void *ctx) {
   return lxb_css_rule_declaration_serialize(declr, cb, ctx);

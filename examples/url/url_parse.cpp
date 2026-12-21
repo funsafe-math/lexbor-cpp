@@ -22,23 +22,23 @@ int main() {
   std::cout << "Source URL: " << url_str << '\n';
 
   std::cout << "Parsed URL: ";
-  (void)url.serialize(callback, nullptr);
+  if (url.serialize(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Scheme: ";
-  (void)url.scheme(callback, nullptr);
+  if (url.scheme(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Username: ";
-  (void)url.username(callback, nullptr);
+  if (url.username(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Password: ";
-  (void)url.password(callback, nullptr);
+  if (url.password(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Host (ASCII): ";
-  (void)url.host(callback, nullptr);
+  if (url.host(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Host (Unicode): ";
@@ -47,19 +47,19 @@ int main() {
   std::cout << '\n';
 
   std::cout << "Port: ";
-  (void)url.port(callback, nullptr);
+  if (url.port(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Path: ";
-  (void)url.path(callback, nullptr);
+  if (url.path(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Query: ";
-  (void)url.query(callback, nullptr);
+  if (url.query(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   std::cout << "Fragment: ";
-  (void)url.fragment(callback, nullptr);
+  if (url.fragment(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
   std::cout << '\n';
 
   return EXIT_SUCCESS;

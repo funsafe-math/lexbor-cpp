@@ -165,7 +165,7 @@ int main(int argc, const char *argv[]) {
       if (state == 3) {
         // End of stream with pending escape.
         const lxb_codepoint_t *cps_end = cps + 1;
-        (void)encode.encode(&cps, cps_end);
+        if (encode.encode(&cps, cps_end) != LXB_STATUS_OK) return EXIT_FAILURE;
         auto used = encode.buf_used();
         if (used != 0) {
           std::fwrite(outbuf.data(), 1, used, stdout);
@@ -176,7 +176,7 @@ int main(int argc, const char *argv[]) {
 
       if (state == 0) {
         const lxb_codepoint_t *cps_end = cps + 1;
-        (void)encode.encode(&cps, cps_end);
+        if (encode.encode(&cps, cps_end) != LXB_STATUS_OK) return EXIT_FAILURE;
         auto used = encode.buf_used();
         if (used != 0) {
           std::fwrite(outbuf.data(), 1, used, stdout);
@@ -186,7 +186,7 @@ int main(int argc, const char *argv[]) {
     }
   } while (loop);
 
-  (void)encode.finish();
+  if (encode.finish() != LXB_STATUS_OK) return EXIT_FAILURE;
   auto used = encode.buf_used();
   if (used != 0) {
     std::fwrite(outbuf.data(), 1, used, stdout);

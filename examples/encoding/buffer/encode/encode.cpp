@@ -24,7 +24,7 @@ int main() {
   std::printf("Encode code points to UTF-8 byte string:\n");
 
   // Encode
-  (void)encode.encode(&cps_ref, cps_end);
+  if (encode.encode(&cps_ref, cps_end) != LXB_STATUS_OK) return EXIT_FAILURE;
 
   // Terminate string
   buffer[encode.buf_used()] = 0x00;

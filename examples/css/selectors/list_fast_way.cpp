@@ -69,7 +69,7 @@ int main() {
     std::cout << i + 1 << ") ";
 
     if (lists[i].get() != nullptr) {
-      (void)lists[i].serialize(callback, nullptr);
+      if (lists[i].serialize(callback, nullptr) != LXB_STATUS_OK) return EXIT_FAILURE;
       std::cout << '\n';
     } else {
       std::cout << "-Empty result-\n";

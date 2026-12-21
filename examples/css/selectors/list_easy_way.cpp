@@ -12,6 +12,10 @@ int main() {
   // Create parser.
   lexbor::css_parser parser;
 
+  // Selectors cache owns every parsed list.
+  lexbor::css_selectors selectors;
+  parser.selectors_set(selectors);
+
   // Parse and get the list.
   std::cout << "Parse: " << slctrs << '\n';
 
@@ -35,8 +39,6 @@ int main() {
     std::cout << '\n';
   }
 
-  // Destroy all selector list memory.
-  list.destroy_memory();
 
   return EXIT_SUCCESS;
 }

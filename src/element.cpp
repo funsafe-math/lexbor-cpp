@@ -68,6 +68,7 @@ void element::elements_by_attr_contain(collection &collection,
 
 attribute element::set_attribute(const string_view qualified_name,
                                  const string_view value) {
+  LEXBOR_CHECK_ARG(!qualified_name.empty());
 
   auto *attr = lxb_dom_element_set_attribute(get_ptr(), qualified_name.data(),
                                              qualified_name.size(),

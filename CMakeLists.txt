@@ -1,6 +1,16 @@
 cmake_minimum_required(VERSION 3.16)
 project(lib_lxb_wrapper)
 
+# Runtime parameter validation (LEXBOR_CHECK / LEXBOR_CHECK_ARG in src/harden.h).
+# On by default for Debug builds, off otherwise.
+if(NOT DEFINED LEXBOR_HARDENED)
+  if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(LEXBOR_HARDENED ON)
+  else()
+    set(LEXBOR_HARDENED OFF)
+  endif()
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -36,6 +46,9 @@ add_library(lexbor_wrapper
     src/css.cpp
 )
 target_include_directories(lexbor_wrapper PUBLIC src)
+if(LEXBOR_HARDENED)
+  target_compile_definitions(lexbor_wrapper PUBLIC LEXBOR_HARDENED)
+endif()
 target_link_libraries(lexbor_wrapper PUBLIC lexbor_static)
 
 

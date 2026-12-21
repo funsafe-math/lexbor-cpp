@@ -1,5 +1,6 @@
 #pragma once
 #include "attribute.h"
+#include "harden.h"
 #include "utils.h"
 #include <lexbor/dom/interface.h>
 #include <lexbor/dom/interfaces/element.h>
@@ -18,14 +19,12 @@ protected:
 
 public:
   element(lxb_dom_element_t *element) {
-    if (element == nullptr)
-      throw std::runtime_error("Attempted to create element with nullptr");
+    LEXBOR_CHECK(element != nullptr);
     get_ptr() = element;
   }
 
   element(lxb_html_element_t *element) {
-    if (element == nullptr)
-      throw std::runtime_error("Attempted to create element with nullptr");
+    LEXBOR_CHECK(element != nullptr);
     get_ptr_impl<lxb_html_element_t>() = element;
   }
 

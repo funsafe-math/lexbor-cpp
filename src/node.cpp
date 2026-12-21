@@ -1,3 +1,4 @@
+#include "harden.h"
 #include "node.h"
 #include "document.h"
 #include <lexbor/html/serialize.h>
@@ -5,6 +6,7 @@
 namespace lexbor {
 
 node::node(lxb_dom_node_t *n) {
+  LEXBOR_CHECK(n != nullptr);
   if (n == nullptr) {
     throw std::runtime_error("Attempted to initialize node with a nullptr");
   }
@@ -59,6 +61,9 @@ void node::insert_after(node node) {
 
 void node::remove() { lxb_dom_node_remove(get_ptr()); }
 
-text_node::text_node(lxb_dom_text_t *t) { get_ptr() = t; }
+text_node::text_node(lxb_dom_text_t *t) {
+  LEXBOR_CHECK(t != nullptr);
+  get_ptr() = t;
+}
 
 } // namespace lexbor

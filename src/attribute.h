@@ -1,5 +1,6 @@
 #pragma once
 #include "utils.h"
+#include "harden.h"
 #include <lexbor/dom/interfaces/attr.h>
 #include <stdexcept>
 #include <string_view>
@@ -10,7 +11,9 @@ class document;
 class attribute
 {
 public:
-  attribute(lxb_dom_attr_t *attribute) : ptr(attribute) {}
+  attribute(lxb_dom_attr_t *attribute) : ptr(attribute) {
+    LEXBOR_CHECK(attribute != nullptr);
+  }
   const string_view qualified_name();
   const string_view local_name();
   const string_view value();

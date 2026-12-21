@@ -1,3 +1,4 @@
+#include "harden.h"
 #include "exception.h"
 #include "document.h"
 
@@ -10,7 +11,10 @@ document::document(const string_view html) {
   parse(html);
 }
 
-document::document(lxb_html_document_t *doc) { get_ptr() = doc; }
+document::document(lxb_html_document_t *doc) {
+  LEXBOR_CHECK(doc != nullptr);
+  get_ptr() = doc;
+}
 
 document::document(document &&other) {
   if (this == &other)
@@ -87,7 +91,8 @@ lexbor::body_element document::body_element() {
 }
 
 element document::create_element(const string_view local_name,
-                                 void *reserved_for_opt) {
+                         void *reserved_for_opt) {
+  LEXBOR_CHECK_ARG(!local_name.empty());
   return element(lxb_dom_document_create_element(
       &get_ptr()->dom_document, local_name.data(), local_name.size(),
       reserved_for_opt));

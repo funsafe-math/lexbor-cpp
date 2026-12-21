@@ -35,8 +35,6 @@ int main() {
     std::cout << '\n';
   }
 
-  // Destroy all selector list memory.
-  list.destroy_memory();
 
   return EXIT_SUCCESS;
 }

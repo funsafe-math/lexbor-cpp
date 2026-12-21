@@ -23,7 +23,7 @@ static lxb_status_t find_callback(lxb_dom_node_t *node,
 }
 
 int main() {
-  unsigned count;
+  unsigned count = 0;
 
   // HTML Data.
   const lexbor::string_view html =

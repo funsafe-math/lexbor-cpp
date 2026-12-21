@@ -22,10 +22,13 @@ int main() {
 
   std::printf("Validate and encode code points to UTF-8 byte string:\n");
 
-  for (size_t i = 0; cps[i] != 0; i++) {
+  for (auto cp : cps) {
+    if (cp == 0) {
+      break;
+    }
     auto *pos = data;
 
-    auto len = encode.encode_single(cps[i], &data, end);
+    auto len = encode.encode_single(cp, &data, end);
 
     if (len < LXB_ENCODING_ENCODE_OK) {
       if (len == LXB_ENCODING_ENCODE_SMALL_BUFFER) {
@@ -36,7 +39,7 @@ int main() {
         break;
       }
 
-      std::printf("Bad code point: 0x%04X; Replaced to: %s (0x%04X)\n", cps[i],
+      std::printf("Bad code point: 0x%04X; Replaced to: %s (0x%04X)\n", cp,
                   LXB_ENCODING_REPLACEMENT_BYTES,
                   LXB_ENCODING_REPLACEMENT_CODEPOINT);
 
@@ -49,7 +52,7 @@ int main() {
       continue;
     }
 
-    std::printf("0x%04X: %.*s\n", cps[i], len, pos);
+    std::printf("0x%04X: %.*s\n", cp, len, pos);
   }
 
   // Terminate string

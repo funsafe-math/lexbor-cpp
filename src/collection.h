@@ -5,8 +5,7 @@
 
 namespace lexbor {
 
-class collection
-{
+class collection {
 public:
   collection(document &document, size_t start_list_size = 16);
   size_t length() const;
@@ -16,17 +15,16 @@ public:
 
   // TODO: collection can only be moved
   collection(collection &) = delete;
+  collection &operator=(const collection &) = delete;
   collection(collection &&);
   ~collection();
 
-  class element_iterator
-      // Can be made into bidirectional iterator
-      : public std::iterator<std::random_access_iterator_tag, // category
-                             element,                         // value type
-                             long,                            // difference type
-                             const lxb_dom_element_t *,       // pointer type
-                             element                          // reference
-                             > {
+  class element_iterator {
+    using iterator_category = std::bidirectional_iterator_tag;
+    using value_type = element;
+    using difference_type = long;
+    using pointer = const lxb_dom_element_t *;
+    using reference = const element &;
 
     size_t idx;
     collection *col = nullptr;
@@ -34,8 +32,7 @@ public:
 
   public:
     explicit element_iterator(collection *_col, size_t ix)
-        : idx(ix), col(_col) {
-    }
+        : idx(ix), col(_col) {}
     element_iterator &operator++();
     element_iterator &operator--();
     element_iterator operator++(int);

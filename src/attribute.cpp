@@ -7,7 +7,7 @@ const string_view attribute::qualified_name() {
   size_t tmp_len;
   auto *name = lxb_dom_attr_qualified_name(ptr, &tmp_len);
   if (name == nullptr) {
-    return "";
+    throw std::runtime_error("Failed to get attribute qualified name");
   }
   return string_view(name, tmp_len);
 }
@@ -16,7 +16,7 @@ const string_view attribute::value() {
   size_t tmp_len;
   auto *name = lxb_dom_attr_value(ptr, &tmp_len);
   if (name == nullptr) {
-    return "";
+    throw std::runtime_error("Failed to get attribute value");
   }
   return string_view(name, tmp_len);
 }
@@ -28,13 +28,11 @@ void attribute::set_value(const string_view value) {
   }
 }
 
-attribute attribute::interface_create(lexbor::document document) {
+attribute attribute::interface_create(lexbor::document &document) {
   return lxb_dom_attr_interface_create(document);
 }
 
-attribute attribute::interface_destroy() {
-  return lxb_dom_attr_interface_destroy(*this);
-}
+void attribute::interface_destroy() { lxb_dom_attr_interface_destroy(*this); }
 
 void attribute::set_existing_value(const string_view value) {
   auto status =

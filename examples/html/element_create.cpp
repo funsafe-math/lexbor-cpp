@@ -1,15 +1,15 @@
 #include "document.h"
 #include "tag.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
   //  /* Parse */
   lexbor::document document("");
 
-  auto body = document.body_element();
+  auto body = document.body();
 
   //  /* Print Current Tree */
   std::cout << "Inital HTML Tree:";
-  document.serialize();
+  document.serialize_pretty_to_stdout();
   std::cout << '\n';
 
   //  /* Create all known tags */
@@ -35,15 +35,14 @@ int main(int argc, const char *argv[]) {
 
       element.insert_child(text);
     }
-    element.serialize();
+    element.serialize_pretty_to_stdout();
 
     body.insert_child(element);
   }
 
   //  /* Print Result */
   std::cout << "\nTree after create elements:";
-  document.serialize();
-
+  document.serialize_pretty_to_stdout();
 
   return 0;
 }

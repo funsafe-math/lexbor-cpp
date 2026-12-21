@@ -12,8 +12,7 @@ collection::collection(document &document, size_t start_list_size) {
 }
 
 collection::collection(collection &&other)
-    : ptr(std::exchange(other.ptr, nullptr)) {
-}
+    : ptr(std::exchange(other.ptr, nullptr)) {}
 
 size_t collection::length() const { return lxb_dom_collection_length(ptr); }
 
@@ -54,7 +53,7 @@ collection::element_iterator collection::element_iterator::operator++(int) {
 }
 
 bool collection::element_iterator::operator==(element_iterator other) const {
-  return idx == other.idx;
+  return col == other.col && idx == other.idx;
 }
 
 bool collection::element_iterator::operator!=(element_iterator other) const {

@@ -7,7 +7,7 @@
 #include "collection.h"
 #include "document.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
   const lexbor::string_view html = "<div class=\"best blue some\"><span></div>"
                                    "<div class=\"red pref_best grep\"></div>"
                                    "<div class=\"red best grep\"></div>"
@@ -17,7 +17,7 @@ int main(int argc, const char *argv[]) {
 
   lexbor::collection collection(document);
 
-  document.body_element().elements_by_class_name(collection, "best");
+  document.body().elements_by_class_name(collection, "best");
 
   std::cout << "HTML:";
   std::cout << html;
@@ -25,7 +25,7 @@ int main(int argc, const char *argv[]) {
   std::cout << "Elements found:";
 
   for (auto e : collection) {
-    e.serialize();
+    e.serialize_pretty_to_stdout();
   }
 
   return 0;

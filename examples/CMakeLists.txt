@@ -1,1 +1,8 @@
 add_subdirectory(html)
+add_subdirectory(css)
+add_subdirectory(selectors)
+add_subdirectory(encoding)
+add_subdirectory(punycode)
+add_subdirectory(url)
+add_subdirectory(unicode)
+add_subdirectory(styles)

@@ -2,7 +2,7 @@
 #include "collection.h"
 #include "document.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
 
   static const lexbor::string_view html = "<div id=my-best-id></div>";
 
@@ -14,13 +14,13 @@ int main(int argc, const char *argv[]) {
   /* Print Incoming Data */
   std::cout << "HTML:" << html << '\n';
   std::cout << "Tree after parse:";
-  document.serialize();
+  document.serialize_pretty_to_stdout();
 
   /* Create Collection for elements */
   lexbor::collection collection(document);
 
   //  /* Get BODY element (root for search) */
-  auto body = document.body_element();
+  auto body = document.body();
   lexbor::element element = body;
 
   //  /* Find DIV eleemnt */
@@ -37,7 +37,7 @@ int main(int argc, const char *argv[]) {
 
   //  /* Print Result */
   std::cout << "Tree after append attribute to DIV element: ";
-  document.serialize();
+  document.serialize_pretty_to_stdout();
 
   //  /* Check exist */
   auto is_exist = element.has_attribute(name);
@@ -67,19 +67,19 @@ int main(int argc, const char *argv[]) {
   //  /* Change value */
   std::cout << "\nChange attribute value:" << '\n';
   std::cout << "Element before attribure \"" << name << "\" change:";
-  element.serialize();
+  element.serialize_pretty_to_stdout();
 
   auto attr = element.attr_by_name(name);
   attr.set_value("new value");
 
   std::cout << "Element after attribute \"" << name << "\" change: " << '\n';
-  element.serialize();
+  element.serialize_pretty_to_stdout();
 
   //  /* Remove new attribute by name */
   element.remove_attribute(name);
 
   //  /* Print Result */
   std::cout << "\nTree after remove attribute form DIV element:";
-  document.serialize();
+  document.serialize_pretty_to_stdout();
   return 0;
 }

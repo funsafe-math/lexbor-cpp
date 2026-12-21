@@ -1,19 +1,21 @@
 #include "node.h"
 #include "document.h"
+#include "harden.h"
 #include <lexbor/html/serialize.h>
 
 namespace lexbor {
 
 node::node(lxb_dom_node_t *n) {
+  LEXBOR_CHECK(n != nullptr);
   if (n == nullptr) {
     throw std::runtime_error("Attempted to initialize node with a nullptr");
   }
   get_ptr() = n;
 }
 
-void node::serialize() const {
+void node::serialize_pretty_to_stdout() const {
   lxb_status_t status;
-  auto callback = [](const lxb_char_t *data, size_t len, void *ctx) {
+  auto callback = [](const lxb_char_t *data, size_t len, void *) {
     printf("%.*s", (int)len, (const char *)data);
     return lxb_status_t(LXB_STATUS_OK);
   };
@@ -25,17 +27,15 @@ void node::serialize() const {
   }
 }
 
-node node::interface_create(document doc) {
+node node::interface_create(document &doc) {
   return lxb_dom_node_interface_create(&doc.get_ptr()->dom_document);
 }
 
-node node::interface_destroy() {
-  return lxb_dom_node_interface_destroy(get_ptr());
-}
+void node::interface_destroy() { lxb_dom_node_interface_destroy(get_ptr()); }
 
-node node::destroy() { return lxb_dom_node_destroy(get_ptr()); }
+void node::destroy() { lxb_dom_node_destroy(get_ptr()); }
 
-node node::destroy_deep() { return lxb_dom_node_destroy_deep(get_ptr()); }
+void node::destroy_deep() { lxb_dom_node_destroy_deep(get_ptr()); }
 
 const string_view node::name() const {
   size_t len;
@@ -59,6 +59,9 @@ void node::insert_after(node node) {
 
 void node::remove() { lxb_dom_node_remove(get_ptr()); }
 
-text_node::text_node(lxb_dom_text_t *t) { get_ptr() = t; }
+text_node::text_node(lxb_dom_text_t *t) {
+  LEXBOR_CHECK(t != nullptr);
+  get_ptr() = t;
+}
 
 } // namespace lexbor

@@ -7,13 +7,13 @@
 #include "collection.h"
 #include "document.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
   const lexbor::string_view html = "<div a=b><span></div><div x=z></div>";
   lexbor::document document(html);
 
   lexbor::collection collection(document, 128);
 
-  document.body_element().elements_by_tag_name(collection, "div");
+  document.body().elements_by_tag_name(collection, "div");
 
   std::cout << "HTML:";
   std::cout << html;
@@ -22,7 +22,7 @@ int main(int argc, const char *argv[]) {
 
   lexbor::collection copy(std::move(collection));
   for (auto e : copy) {
-    e.serialize();
+    e.serialize_pretty_to_stdout();
   }
 
   return 0;

@@ -1,6 +1,6 @@
 #include "document.h"
 
-int main(int argc, const char *argv[]) {
+int main() {
   //  lxb_html_element_t *element;
   //  lxb_html_body_element_t *body;
   //  lxb_html_document_t *document;
@@ -18,11 +18,11 @@ int main(int argc, const char *argv[]) {
   //  PRINT("\nTree after parse:");
   //  serialize(lxb_dom_interface_node(document));
   std::cout << "HTML:" << html << "\nTree after parse:";
-  document.serialize();
+  document.serialize_pretty_to_stdout();
 
   /* Get BODY element */
   //  body = lxb_html_document_body_element(document);
-  auto body = document.body_element();
+  auto body = document.body();
 
   //  PRINT("\nHTML for innerHTML:");
   //  PRINT("%s", (const char *)inner);
@@ -37,7 +37,7 @@ int main(int argc, const char *argv[]) {
   //  PRINT("\nTree after innerHTML set:");
   //  serialize(lxb_dom_interface_node(document));
   std::cout << "\nTree after innerHTML set:";
-  document.serialize();
+  document.serialize_pretty_to_stdout();
 
   /* Destroy all */
   //  lxb_html_document_destroy(document);

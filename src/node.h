@@ -11,12 +11,12 @@ class document;
 class node : public base {
 public:
   node(lxb_dom_node_t *n);
-  void serialize() const;
+  void serialize_pretty_to_stdout() const;
 
-  static node interface_create(document doc);
-  node interface_destroy();
-  node destroy();
-  node destroy_deep();
+  static node interface_create(document &doc);
+  void interface_destroy();
+  void destroy();
+  void destroy_deep();
   const string_view name() const;
 
   void insert_child(node node);

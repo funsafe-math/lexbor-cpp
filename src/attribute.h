@@ -1,4 +1,5 @@
 #pragma once
+#include "harden.h"
 #include "utils.h"
 #include <lexbor/dom/interfaces/attr.h>
 #include <stdexcept>
@@ -7,18 +8,19 @@
 namespace lexbor {
 class document;
 
-class attribute
-{
+class attribute {
 public:
-  attribute(lxb_dom_attr_t *attribute) : ptr(attribute) {}
+  attribute(lxb_dom_attr_t *attribute) : ptr(attribute) {
+    LEXBOR_CHECK(attribute != nullptr);
+  }
   const string_view qualified_name();
   const string_view local_name();
   const string_view value();
   void set_name(const string_view localname, bool to_lowercase);
   void set_value(const string_view value);
 
-  static attribute interface_create(document document);
-  attribute interface_destroy();
+  static attribute interface_create(document &document);
+  void interface_destroy();
   void set_existing_value(const string_view value);
   bool operator==(attribute second);
 

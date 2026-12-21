@@ -1,4 +1,6 @@
 #include "document.h"
+#include "exception.h"
+#include "harden.h"
 
 namespace lexbor {
 
@@ -6,7 +8,17 @@ document::document() { create(); }
 
 document::document(const string_view html) {
   create();
-  parse(html);
+  try {
+    parse(html);
+  } catch (...) {
+    lxb_html_document_destroy(get_ptr());
+    throw;
+  }
+}
+
+document::document(lxb_html_document_t *doc) {
+  LEXBOR_CHECK(doc != nullptr);
+  get_ptr() = doc;
 }
 
 document::document(document &&other) {
@@ -19,7 +31,10 @@ document::document(document &&other) {
 document::~document() { lxb_html_document_destroy(this->get_ptr()); }
 
 void document::parse(const string_view html) {
-  lxb_html_document_parse(get_ptr(), html.data(), html.size());
+  auto status = lxb_html_document_parse(get_ptr(), html.data(), html.size());
+  if (status != LXB_STATUS_OK) {
+    throw exception(status);
+  }
 }
 
 void document::parse_chunk_begin() {
@@ -76,15 +91,20 @@ tags_hash document::document_tags() {
   return tags_hash(lxb_html_document_tags(get_ptr()));
 }
 
-lexbor::body_element document::body_element() {
+lexbor::body_element document::body() {
   return lexbor::body_element(lxb_html_document_body_element(get_ptr()));
 }
 
 element document::create_element(const string_view local_name,
                                  void *reserved_for_opt) {
-  return element(lxb_dom_document_create_element(
+  LEXBOR_CHECK_ARG(!local_name.empty());
+  auto *el = lxb_dom_document_create_element(
       &get_ptr()->dom_document, local_name.data(), local_name.size(),
-      reserved_for_opt));
+      reserved_for_opt);
+  if (el == nullptr) {
+    throw exception(LXB_STATUS_ERROR_MEMORY_ALLOCATION);
+  }
+  return element(el);
 }
 
 text_node document::create_text_node(const string_view data) {

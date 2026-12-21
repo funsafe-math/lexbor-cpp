@@ -1,5 +1,6 @@
 #pragma once
 #include "attribute.h"
+#include "harden.h"
 #include "utils.h"
 #include <lexbor/dom/interface.h>
 #include <lexbor/dom/interfaces/element.h>
@@ -18,14 +19,12 @@ protected:
 
 public:
   element(lxb_dom_element_t *element) {
-    if (element == nullptr)
-      throw std::runtime_error("Attempted to create element with nullptr");
+    LEXBOR_CHECK(element != nullptr);
     get_ptr() = element;
   }
 
   element(lxb_html_element_t *element) {
-    if (element == nullptr)
-      throw std::runtime_error("Attempted to create element with nullptr");
+    LEXBOR_CHECK(element != nullptr);
     get_ptr_impl<lxb_html_element_t>() = element;
   }
 
@@ -71,14 +70,12 @@ public:
     return reinterpret_cast<lxb_html_element_t *>(get_ptr());
   }
 
-  class attr_iterator
-      // Can be made into bidirectional iterator
-      : public std::iterator<std::forward_iterator_tag, // category
-                             attribute,                 // value type
-                             long,                      // difference type
-                             const lxb_dom_attr *,      // pointer type
-                             attribute                  // reference
-                             > {
+  class attr_iterator {
+    using iterator_category = std::bidirectional_iterator_tag;
+    using value_type = attribute;
+    using difference_type = long;
+    using pointer = const lxb_dom_attr *;
+    using reference = const attribute &;
 
     lxb_dom_attr_t *val = nullptr;
 

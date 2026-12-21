@@ -14,13 +14,13 @@
 //}
 
 static void print_collection_elements(lexbor::collection &collection) {
-  for (size_t i = 0; i < collection.length(); i++) {
-    collection.at(i).serialize();
+  for (auto e : collection) {
+    e.serialize_pretty_to_stdout();
   }
   collection.clean();
 }
 
-int main(int argc, const char *argv[]) {
+int main() {
   //  lxb_status_t status;
   //  lxb_dom_element_t *body;
   //  lxb_html_document_t *document;
@@ -39,7 +39,7 @@ int main(int argc, const char *argv[]) {
   lexbor::document document(html);
 
   //  body = lxb_dom_interface_element(document->body);
-  auto body = document.body_element();
+  auto body = document.body();
 
   //  collection = lxb_dom_collection_make(&document->dom_document, 128);
   //  if (collection == NULL) {

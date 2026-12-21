@@ -9,9 +9,7 @@ encoding::encoding() {
     throw exception(status);
 }
 
-encoding::~encoding() {
-  lxb_html_encoding_destroy(&val, false);
-}
+encoding::~encoding() { lxb_html_encoding_destroy(&val, false); }
 
 void encoding::determine(string_view html) {
   auto *start = html.data();

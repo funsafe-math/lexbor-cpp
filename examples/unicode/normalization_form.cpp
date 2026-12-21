@@ -22,7 +22,9 @@ int main() {
   }
 
   // NFD
-  uc.set_form(LXB_UNICODE_NFD);
+  if (uc.set_form(LXB_UNICODE_NFD) != LXB_STATUS_OK) {
+    return EXIT_FAILURE;
+  }
   status = uc.normalize(source, callback, nullptr, true);
   if (status != LXB_STATUS_OK) {
     std::cout << "Failed to normalize NFD.\n";
@@ -30,7 +32,9 @@ int main() {
   }
 
   // NFKC
-  uc.set_form(LXB_UNICODE_NFKC);
+  if (uc.set_form(LXB_UNICODE_NFKC) != LXB_STATUS_OK) {
+    return EXIT_FAILURE;
+  }
   status = uc.normalize(source, callback, nullptr, true);
   if (status != LXB_STATUS_OK) {
     std::cout << "Failed to normalize NFKC.\n";
@@ -38,7 +42,9 @@ int main() {
   }
 
   // NFKD
-  uc.set_form(LXB_UNICODE_NFKD);
+  if (uc.set_form(LXB_UNICODE_NFKD) != LXB_STATUS_OK) {
+    return EXIT_FAILURE;
+  }
   status = uc.normalize(source, callback, nullptr, true);
   if (status != LXB_STATUS_OK) {
     std::cout << "Failed to normalize NFKD.\n";
